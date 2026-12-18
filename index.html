@@ -1,0 +1,1703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BK80A4000 Engineering Mechanics I · Trainer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>window.PLOTS={};</script>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1c1c1e; --muted:#6b6b70; --line:#e4e4e7; --soft:#f6f6f7;
+  --accent:#2457c5; --accent-soft:#eef3fd; --ok:#1d7a3e; --ok-soft:#ecf7ef;
+  --warn:#9a5b00; --warn-soft:#fdf6e8; --bad:#b42318; --bad-soft:#fdf0ee;
+  --plot-axis:#8a8a90; --plot-grid:#efeff1;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#151517; --fg:#e8e8ea; --muted:#9c9ca3; --line:#2c2c31; --soft:#1d1d21;
+    --accent:#7ea6ff; --accent-soft:#1c2540; --ok:#5fcf86; --ok-soft:#16281d;
+    --warn:#e7b45d; --warn-soft:#2a2214; --bad:#ff8a7a; --bad-soft:#2d1a18;
+    --plot-axis:#77777e; --plot-grid:#232328;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+#layout{display:flex;min-height:100vh}
+nav#side{width:300px;flex:none;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 14px 40px;background:var(--soft)}
+nav#side .brand{font-weight:650;font-size:15px;margin:0 6px 2px}
+nav#side .brand small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+nav#side .group{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 6px 6px}
+nav#side a.nl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;color:var(--fg);font-size:14px;line-height:1.35}
+nav#side a.nl:hover{background:var(--line);text-decoration:none}
+nav#side a.nl.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav#side a.nl .pct{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+nav#side a.nl .pct.full{color:var(--ok)}
+nav#side .subs{margin:2px 0 6px 14px;border-left:1px solid var(--line);padding-left:6px}
+nav#side .subs a{display:block;font-size:13px;color:var(--muted);padding:2px 6px;line-height:1.35}
+nav#side .subs a.done{color:var(--ok)}
+nav#side .tools{margin:22px 6px 0;display:flex;flex-direction:column;gap:6px}
+main{flex:1;min-width:0;padding:32px 40px 120px}
+.page{max-width:860px;margin:0 auto}
+section.view{display:none}
+section.view.on{display:block}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:22px;margin:40px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h2:first-of-type{border-top:0}
+h3{font-size:18px;margin:30px 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h4{font-size:15.5px;margin:20px 0 6px}
+p{margin:10px 0}
+.lead{color:var(--muted);font-size:16.5px;margin-bottom:18px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.chip{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.sub{margin-bottom:8px}
+label.donebox{font-size:12.5px;font-weight:400;color:var(--muted);display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:1px 10px 1px 7px;cursor:pointer;user-select:none}
+label.donebox:has(input:checked){color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.box,.ex,.prob,.warn,.tip,.note{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0}
+.box{border-left:4px solid var(--accent);background:var(--accent-soft)}
+.box>.t,.ex>.t,.warn>.t,.tip>.t,.note>.t{font-weight:650;font-size:14.5px;margin-bottom:4px}
+.box>.t{color:var(--accent)}
+.ex>.t{color:var(--muted)}
+.warn{border-left:4px solid var(--bad);background:var(--bad-soft)}
+.warn>.t{color:var(--bad)}
+.tip{border-left:4px solid var(--ok);background:var(--ok-soft)}
+.tip>.t{color:var(--ok)}
+.note{background:var(--soft)}
+.prob{background:var(--bg)}
+.prob .q{margin:0}
+.prob .q b:first-child{color:var(--accent)}
+.prob.got{border-color:var(--ok)}
+.prob.rev{border-color:var(--warn)}
+.pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+button,.btn{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:7px;padding:4px 12px;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--muted);text-decoration:none}
+button.on-got{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+button.on-rev{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+details{margin-top:8px}
+details>summary{cursor:pointer;color:var(--accent);font-size:14.5px;user-select:none}
+details[open]>summary{margin-bottom:6px}
+details .sol{border-top:1px dashed var(--line);padding-top:6px}
+.ans{font-weight:600}
+.ans::before{content:"Answer: ";color:var(--muted);font-weight:400}
+figure{margin:16px 0;text-align:center}
+figure img{max-width:100%;max-height:300px;background:#fff;border-radius:8px;padding:6px;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.plot svg{max-width:100%;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.row>figure{flex:1 1 260px;margin:8px 0}
+table{border-collapse:collapse;margin:12px 0;font-size:14.5px;width:100%}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+td.c,th.c{text-align:center}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.katex{font-size:1.06em}
+ul,ol{padding-left:24px}
+li{margin:4px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg)}
+.card:hover{border-color:var(--accent);text-decoration:none}
+.card .n{font-size:12px;color:var(--muted)}
+.card .h{font-weight:600;line-height:1.3;margin:2px 0 8px}
+.bar{height:5px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.examq{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:16px 0}
+.examq h3{margin-top:0}
+.score{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.score input{width:56px;font:inherit;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.timer{font-variant-numeric:tabular-nums;font-size:20px;font-weight:600}
+.examhead{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pager{display:flex;justify-content:space-between;margin-top:50px;padding-top:16px;border-top:1px solid var(--line);gap:10px}
+.k{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+#menu{display:none}
+@media (max-width:900px){
+  #layout{display:block}
+  nav#side{position:fixed;z-index:20;left:0;top:0;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  nav#side.open{transform:none}
+  main{padding:56px 18px 100px}
+  #menu{display:block;position:fixed;top:10px;left:10px;z-index:21}
+}
+@media print{nav#side,#menu,.pbar,.pager{display:none}section.view{display:block}details{display:block}main{padding:0}}
+</style>
+</head>
+<body>
+<button id="menu" onclick="document.getElementById('side').classList.toggle('open')">☰ Topics</button>
+<div id="layout">
+<nav id="side"></nav>
+<main><div class="page" id="pages">
+<section class="view" id="home" data-nav="Start here" data-group="Overview">
+<h1>BK80A4000 Engineering Mechanics I</h1>
+<p class="lead">This is an exam-cram trainer for all 14 topics: statics (forces, equilibrium, trusses, beams) and dynamics (particles, vibrations, rigid bodies). For each topic you get the method, the key formulas, the lecture examples worked step by step, and practice problems with full solutions. There's also a guide to the official formula sheet and two mock exams in the Section A + B format.</p>
+
+<h2>How the exam works</h2>
+<ul>
+<li><b>Paper exam, 50 points</b>: <b>Section A = 10 points</b> and <b>Section B = 40 points</b>.</li>
+<li><b>You must pass Section A (at least 6/10)</b>, or the whole exam is failed, however well you do in B. Section A is basic-skills territory, so don't lose easy points there.</li>
+<li>The exam is half of the course total. Grades: 40 points = 1, 50 = 2, 60 = 3, 70 = 4, 80 = 5 (weekly exercises 20 + individual exercises 30 + exam 50).</li>
+<li>You get the <a href="#formulas">formula sheet</a>. Learn where everything is on it, and learn the things that are <i>not</i> on it (spring force, potential energy, sign conventions, support reactions).</li>
+</ul>
+<div class="warn"><div class="t">About the mock exams</div>The course materials contain no past exam, so the exact question style is unknown. The <a href="#mockA">mock exams</a> here are my best guess: Section A as five short 2-point tasks on core skills, and Section B as four 10-point problems that each mix one or two lectures. Check the real format with the lecturer or the course Moodle if you can.</div>
+
+<h2>Which topic feeds which kind of exam task</h2>
+<table>
+<tr><th>Typical task</th><th>Method</th><th>Lecture</th></tr>
+<tr><td>Resultant of forces, moment about a point, distributed load → point load</td><td>Components, \(M=Fd\), area + centroid</td><td><a href="#L01">L1</a></td></tr>
+<tr><td>Cable/rope tensions at a knot or ring</td><td>FBD of the knot, \(\sum F_x=\sum F_y=0\)</td><td><a href="#L02">L2</a></td></tr>
+<tr><td>Position/velocity/acceleration, projectiles, curves</td><td>\(v=ds/dt\), \(a\,ds=v\,dv\), n-t and r-θ components</td><td><a href="#L03">L3</a></td></tr>
+<tr><td>Forces causing motion (friction, curves, banking)</td><td>\(\sum F=ma\) in x-y, n-t or r-θ</td><td><a href="#L04">L4</a></td></tr>
+<tr><td>Speed after a distance, springs, power</td><td>\(T_1+\sum U=T_2\), \(T+V\) conserved</td><td><a href="#L05">L5</a></td></tr>
+<tr><td>Speed after a time, collisions</td><td>Impulse–momentum, restitution \(e\)</td><td><a href="#L06">L6</a></td></tr>
+<tr><td>Frequency, damping type, forced amplitude</td><td>\(p=\sqrt{k/m}\), \(c_c=2mp\), \(x_p\) formulas</td><td><a href="#L07">L7</a></td></tr>
+<tr><td>Support reactions of beams and frames</td><td>FBD + 3 equations, start with moments</td><td><a href="#L08">L8</a></td></tr>
+<tr><td>Truss member forces</td><td>Joints / sections / zero-force members</td><td><a href="#L09">L9</a></td></tr>
+<tr><td>V and M at a point, shear and moment diagrams</td><td>Sections + graphical method</td><td><a href="#L10">L10</a></td></tr>
+<tr><td>Angular velocity of linkages and wheels</td><td>\(v_B=v_A+\omega\times r_{B/A}\)</td><td><a href="#L11">L11</a></td></tr>
+<tr><td>Angular acceleration, pin reactions, slip or tip</td><td>\(\sum F=ma_G,\ \sum M_G=I_G\alpha\)</td><td><a href="#L12">L12</a></td></tr>
+<tr><td>Rotating bodies: speed after rotation</td><td>\(T=\tfrac12mv_G^2+\tfrac12I_G\omega^2\)</td><td><a href="#L13">L13</a></td></tr>
+<tr><td>Bullet into rod, ball hits bar, changing \(I\)</td><td>Conservation of angular momentum + \(e\)</td><td><a href="#L14">L14</a></td></tr>
+</table>
+
+<div class="tip"><div class="t">Which method? The one-minute decision</div>
+<ul style="margin:0">
+<li><b>Nothing accelerates</b> → statics: \(\sum F_x=\sum F_y=0\) (plus \(\sum M=0\) for a rigid body).</li>
+<li>The problem gives or asks for <b>forces and acceleration at an instant</b> → Newton: \(\sum F=ma\) (and \(\sum M_G=I_G\alpha\)).</li>
+<li>It links <b>force, speed and distance</b> (no time) → work and energy.</li>
+<li>It links <b>force, speed and time</b>, or there's a <b>collision</b> → impulse and momentum.</li>
+<li>The body <b>oscillates</b> about equilibrium → vibrations. Identify the type first.</li>
+</ul></div>
+
+<div class="tip"><div class="t">Study plan</div>For each lecture, read the method box, try the examples before opening the solutions, and tick <span class="k">understood</span>. Mark each practice problem <span class="k">✓ Got it</span> or <span class="k">↻ Needs review</span>, and use the random "review" problem button in the sidebar to go back over the ones you missed. In the last days, sit <a href="#mockA">Mock A</a> and <a href="#mockB">Mock B</a> timed (3 hours), with only the formula sheet.</div>
+
+<h2>Lectures</h2>
+<div class="cards">
+<a class="card" href="#L01" data-card="L01"><div class="n">Lecture 1</div><div class="h">Force vectors &amp; resultants</div><div class="bar"><i></i></div><div class="n cnt"></div></a>
+<a class="card" href="#L02" data-card="L02"><div class="n">Lecture 2</div><div class="h">Equilibrium of a particle</div><div class="bar"><i></i></div><div class="n cnt"></div></a>
+<a class="card" href="#L03" data-card="L03"><div class="n">Lecture 3</div><div class="h">Kinematics of a particle</div><div class="bar"><i></i></div><div class="n cnt"></div></a>
+<a class="card" href="#L04" data-card="L04"><div class="n">Lecture 4</div><div class="h">Particle kinetics: force &amp; acceleration</div><div class="bar"><i></i></div><div class="n cnt"></div></a>
+<a class="card" href="#L05" data-card="L05"><div class="n">Lecture 5</div><div class="h">Particle kinetics: work &amp; energy</div><div class="bar"><i></i></div><div class="n cnt"></div></a>
+<a class="card" href="#L06" data-card="L06"><div class="n">Lecture 6</div><div class="h">Particle kinetics: impulse &amp; momentum</div><div class="bar"><i></i></div><div class="n cnt"></div></a>
+<a class="card" href="#L07" data-card="L07"><div class="n">Lecture 7</div><div class="h">Vibrations</div><div class="bar"><i></i></div><div class="n cnt"></div></a>
+<a class="card" href="#L08" data-card="L08"><div class="n">Lecture 8</div><div class="h">Equilibrium of a rigid body</div><div class="bar"><i></i></div><div class="n cnt"></div></a>
+<a class="card" href="#L09" data-card="L09"><div class="n">Lecture 9</div><div class="h">Trusses</div><div class="bar"><i></i></div><div class="n cnt"></div></a>
+<a class="card" href="#L10" data-card="L10"><div class="n">Lecture 10</div><div class="h">Internal loadings, V &amp; M diagrams</div><div class="bar"><i></i></div><div class="n cnt"></div></a>
+<a class="card" href="#L11" data-card="L11"><div class="n">Lecture 11</div><div class="h">Kinematics of a rigid body</div><div class="bar"><i></i></div><div class="n cnt"></div></a>
+<a class="card" href="#L12" data-card="L12"><div class="n">Lecture 12</div><div class="h">Rigid body: force &amp; acceleration</div><div class="bar"><i></i></div><div class="n cnt"></div></a>
+<a class="card" href="#L13" data-card="L13"><div class="n">Lecture 13</div><div class="h">Rigid body: work &amp; energy</div><div class="bar"><i></i></div><div class="n cnt"></div></a>
+<a class="card" href="#L14" data-card="L14"><div class="n">Lecture 14</div><div class="h">Rigid body: impulse &amp; momentum</div><div class="bar"><i></i></div><div class="n cnt"></div></a>
+</div>
+<p style="font-size:13.5px;color:var(--muted)">Progress is saved in this browser. Sign convention used throughout, as in the lectures: counterclockwise moments and rotations are positive, and \(g=9.81\ \mathrm{m/s^2}\).</p>
+</section>
+
+<section class="view" id="L01" data-nav="1 · Force vectors &amp; resultants" data-group="Statics I &amp; particles">
+<h1>Lecture 1: Force vectors and resultants</h1>
+<p class="lead">This lecture is the toolkit for everything else. You split forces into x and y components, add them up, compute moments, and replace distributed loads with a single point load. Almost every later problem starts with these steps.</p>
+<div class="meta"><span class="chip">Section A favourite</span><span class="chip">Used in L2, L8–L10</span></div>
+
+<div class="sub" data-k="L01-s1">
+<h3>1.1–1.3 Components and the resultant force</h3>
+<p>Forces are vectors, and you can only add vectors that point the same way. So break every force into x and y parts, add each direction separately, then recombine.</p>
+<div class="box"><div class="t">Method</div>
+<ol style="margin:0"><li>Find the angle \(\theta\) between each force and the x-axis (or use the slope triangle, e.g. 3-4-5: \(F_x=\tfrac45F,\ F_y=\tfrac35F\)).</li>
+<li>\(F_x=F\cos\theta,\quad F_y=F\sin\theta\). Give each one a sign: right and up are positive.</li>
+<li>\(\displaystyle F_R=\sqrt{(\textstyle\sum F_x)^2+(\sum F_y)^2},\qquad \theta_R=\tan^{-1}\frac{\sum F_y}{\sum F_x}\)</li></ol></div>
+<div class="warn"><div class="t">The \(\tan^{-1}\) quadrant trap</div>The calculator returns an angle between −90° and +90°. If \(\sum F_x\lt 0\), the resultant points left, so add 180° to the calculator angle. Always sketch the resultant to check which quadrant it's in.</div>
+<div class="ex"><div class="t">Slide example 1: \(F_1=8\) kN at 20° above +x, \(F_2=10\) kN at 60° above −x</div>
+<figure><div class="plot" data-plot="l1res"></div></figure>
+<details><summary>Solution</summary><div class="sol">
+<p>\(\sum F_x=8\cos20^\circ-10\cos60^\circ=7.518-5.000=2.52\) kN</p>
+<p>\(\sum F_y=8\sin20^\circ+10\sin60^\circ=2.736+8.660=11.40\) kN</p>
+<p>\(F_R=\sqrt{2.52^2+11.40^2}=11.67\) kN, \(\ \theta_R=\tan^{-1}(11.40/2.52)=77.5^\circ\) (quadrant I, since both sums are positive).</p>
+<p class="ans">\(F_R\approx 11.7\) kN at 77.5° from +x</p></div></details></div>
+</div>
+
+<div class="sub" data-k="L01-s2">
+<h3>1.4–1.6 Moment of a force, couples, resultant moment</h3>
+<div class="box"><div class="t">Moment = force × perpendicular arm</div>
+\[M_O=F\,d\qquad[\mathrm{Nm}]\]
+<p style="margin:4px 0 0">Sign rule: <b>counterclockwise +, clockwise −</b>. Safest method: split \(F\) into components and add \(F_y\,d_x\) and \(F_x\,d_y\) separately, each with its own sign. A component whose line of action passes through O has zero arm.</p></div>
+<p>With position \((x,y)\) of the force's point of application measured from O, the component method gives the vector shortcut \(M_O=x\,F_y-y\,F_x\). Coordinates and components carry their signs.</p>
+<p><b>Couple</b>: two equal, opposite, parallel forces a distance \(d\) apart give \(M=Fd\), the <i>same about every point</i>. The slide's note "we can't use \(M=2Fd\)" applies when the two hand forces of a wrench are <i>not</i> equal or parallel. Then compute each moment separately.</p>
+<div class="ex"><div class="t">Slide example 3: the nut is tightened to 40 Nm. Does it come loose?</div>
+<p>Hand forces: 100 N at 75° on a 0.25 m arm, and 80 N at 65° on a 0.20 m arm (angles from the wrench handle).</p>
+<details><summary>Solution</summary><div class="sol">
+<p>Only the components perpendicular to the handle make a moment. The components along the handle pass through the nut (zero arm).</p>
+\[M=100\sin75^\circ(0.25)+80\sin65^\circ(0.20)=24.15+14.50=38.6\ \mathrm{Nm}\]
+<p class="ans">38.6 Nm &lt; 40 Nm, so the nut stays put.</p></div></details></div>
+<p>Slide example 2 (resultant moment of several forces) works the same way: split every force, then \(M_R=\sum(\pm F_y d_x \pm F_x d_y)\). The slide result was \(M_R=-2420\) Nm, i.e. 2420 Nm clockwise.</p>
+</div>
+
+<div class="sub" data-k="L01-s3">
+<h3>1.7 Resultant of a distributed load</h3>
+<p>A distributed load \(w(x)\) [N/m] is replaced by one point force equal to the <b>area</b> under the load diagram, acting at the area's <b>centroid</b>. In general \(F_R=\int w\,dx\) and \(\bar x=\int x\,w\,dx/F_R\). For the common shapes, use the ready formulas (they're on the sheet):</p>
+<table><tr><th>Shape</th><th>\(F_R\)</th><th>Location \(d\)</th></tr>
+<tr><td>Uniform \(w\) over \(L\)</td><td>\(wL\)</td><td>\(L/2\) (middle)</td></tr>
+<tr><td>Triangular, 0 → \(w\)</td><td>\(wL/2\)</td><td>\(L/3\) from the <b>tall</b> end</td></tr>
+<tr><td>Trapezoid \(w_A\to w_B\)</td><td>\(L(w_A+w_B)/2\)</td><td>\(\dfrac{L(w_A+2w_B)}{3(w_A+w_B)}\) from A</td></tr></table>
+<div class="warn"><div class="t">Common mistake</div>For a triangle, \(L/3\) is measured from the <b>high</b> end (2L/3 from the zero end). For a trapezoid, the formula measures from end A. Check that the point lies closer to the larger load. You can also split a trapezoid into a rectangle plus a triangle.</div>
+<div class="ex"><div class="t">Slide example 4: trapezoid with \(w_A=15\) kN/m, \(w_B=5\) kN/m, \(L=9\) m</div>
+<details><summary>Solution</summary><div class="sol">
+\[F_R=\frac{9(15+5)}{2}=90\ \mathrm{kN},\qquad d=\frac{9(15+2\cdot5)}{3(15+5)}=\frac{225}{60}=3.75\ \mathrm m\ \text{from A (= O)}\]
+<p>Check: 3.75 m is less than 4.5 m, so it's nearer the heavy end A. ✓</p>
+<p class="ans">90 kN at 3.75 m from O</p></div></details></div>
+</div>
+
+<h2>Practice problems</h2>
+<div class="prob" data-k="L01-p1"><p class="q"><b>P1.</b> Forces act at a point: \(F_1=500\) N at 30°, \(F_2=300\) N at 135°, \(F_3=400\) N at 270° (all measured counterclockwise from +x). Find the resultant's magnitude and direction.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(\sum F_x=500\cos30^\circ+300\cos135^\circ+0=433.0-212.1=220.9\) N</p>
+<p>\(\sum F_y=500\sin30^\circ+300\sin135^\circ-400=250+212.1-400=62.1\) N</p>
+<p>\(F_R=\sqrt{220.9^2+62.1^2}=229.5\) N, \(\theta=\tan^{-1}(62.1/220.9)=15.7^\circ\)</p>
+<p class="ans">229 N at 15.7° (counterclockwise from +x)</p></div></details></div>
+
+<div class="prob" data-k="L01-p2"><p class="q"><b>P2.</b> A 200 N force acts at point A(2 m, 1.5 m), directed at 60° above the +x axis. Find its moment about the origin O.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(F_x=200\cos60^\circ=100\) N, \(F_y=200\sin60^\circ=173.2\) N.</p>
+<p>\(F_y\) acts 2 m to the right of O and turns the body counterclockwise (+). \(F_x\) acts 1.5 m above O, pushes right, and turns it clockwise (−).</p>
+\[M_O=173.2(2)-100(1.5)=196.4\ \mathrm{Nm}\]
+<p class="ans">\(M_O=196\) Nm (counterclockwise)</p></div></details></div>
+
+<div class="prob" data-k="L01-p3"><p class="q"><b>P3.</b> A triangular load grows from 0 at O to 6 kN/m at the right end of a 4.5 m beam. Find the resultant and its distance from O.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(F_R=\tfrac12(6)(4.5)=13.5\) kN. The centroid is \(L/3=1.5\) m from the <b>tall</b> (right) end, so \(4.5-1.5=3.0\) m from O.</p>
+<p class="ans">13.5 kN at 3.0 m from O</p></div></details></div>
+
+<div class="prob" data-k="L01-p4"><p class="q"><b>P4.</b> A beam carries 4 kN/m uniform over 0 ≤ x ≤ 3 m and a triangle rising from 0 at x = 3 m to 6 kN/m at x = 5 m. Replace both with one resultant and give its x-location.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>Uniform: \(12\) kN at \(x=1.5\) m. Triangle: \(\tfrac12(6)(2)=6\) kN at \(x=5-\tfrac23=4.333\) m.</p>
+<p>\(F_R=18\) kN. Moment balance about O: \(18\,\bar x=12(1.5)+6(4.333)=18+26=44\Rightarrow \bar x=2.44\) m.</p>
+<p class="ans">18 kN at x = 2.44 m</p></div></details></div>
+</section>
+<script>
+PLOTS.l1res=()=>{const a=20*Math.PI/180,b=120*Math.PI/180;return P.svg({w:340,h:240,x:[-6,9],y:[-1,12.5],grid:false,items:[
+ {seg:[[0,0],[8*Math.cos(a),8*Math.sin(a)]],arrow:1,color:'#2457c5'},{text:'F₁ = 8 kN',at:[7.5,2.7],anchor:'end',color:'#2457c5'},
+ {seg:[[0,0],[10*Math.cos(b),10*Math.sin(b)]],arrow:1,color:'#1d7a3e'},{text:'F₂ = 10 kN',at:[-5,8.7],color:'#1d7a3e'},
+ {seg:[[0,0],[2.52,11.40]],arrow:1,color:'#c0392b',width:2.6},{text:'F_R',at:[2.52,11.4],dx:6,color:'#c0392b'},
+ {text:'20°',at:[2.4,.3],size:11},{text:'60°',at:[-2.4,.4],size:11,anchor:'end'}]})};
+</script>
+
+<section class="view" id="L02" data-nav="2 · Equilibrium of a particle" data-group="Statics I &amp; particles">
+<h1>Lecture 2: Equilibrium of a particle</h1>
+<p class="lead">A knot, ring or small pulley where all forces meet at one point is a "particle". If it's at rest (or moving at constant velocity), the forces cancel: \(\sum F_x=0\), \(\sum F_y=0\). That gives two equations, so you can find two unknowns, typically two cable tensions, or a force's magnitude and angle.</p>
+<div class="meta"><span class="chip">Section A favourite</span><span class="chip">Same idea as truss joints in L9</span></div>
+
+<div class="sub" data-k="L02-s1">
+<h3>2.1–2.3 Free-body diagram and the two equations</h3>
+<div class="box"><div class="t">Method</div>
+<ol style="margin:0"><li><b>FBD</b>: cut the knot free and draw every force acting <i>on it</i>. Cables always <b>pull away</b> from the knot (tension). A weight hangs down: \(W=mg\).</li>
+<li>Put each force into x and y components (use the geometry: angles, or slope triangles like 3-4-5 or 7-24-25).</li>
+<li>\(\sum F_x=0,\ \sum F_y=0\), then solve the pair of equations.</li>
+<li>If you're asked for an unknown force \(F\) and its angle: solve \(F_x\) and \(F_y\) first, then \(F=\sqrt{F_x^2+F_y^2}\) and \(\theta=\tan^{-1}(F_y/F_x)\).</li></ol></div>
+<p><b>Springs</b>: \(F_s=k\,s\), where \(s\) is the stretch (deformed length − unstretched length) and \(k\) is in N/m. This isn't on the formula sheet, so memorise it.</p>
+<div class="tip"><div class="t">"Maximum load" problems</div>If each cable can take at most \(T_{max}\), first find the <i>ratio</i> between the tensions from the x-equation. Whichever cable carries more reaches the limit first: set it equal to \(T_{max}\) and solve for the load. Then check that the other cable stays below the limit.</div>
+</div>
+
+<div class="sub" data-k="L02-s2">
+<h3>2.5 Slide examples</h3>
+<div class="ex"><div class="t">Example 1: find \(F_1\) and \(\theta\) for equilibrium (\(F_2=300\) N on a 5-12-13 slope, \(F_3=450\) N at 20°)</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(F_{2x}=\tfrac{5}{13}300=115.4\), \(F_{2y}=\tfrac{12}{13}300=276.9\); \(F_{3x}=450\cos20^\circ=422.9\), \(F_{3y}=-450\sin20^\circ=-153.9\).</p>
+<p>\(\sum F_x=538.25-F_{1x}=0\Rightarrow F_{1x}=538.25\) N; \(\sum F_y=123.01-F_{1y}=0\Rightarrow F_{1y}=123.01\) N.</p>
+<p>\(F_1=\sqrt{538.25^2+123.01^2}=552\) N, \(\theta=\tan^{-1}(123.01/538.25)=12.9^\circ\).</p>
+<p class="ans">\(F_1=552\) N, \(\theta=12.9^\circ\)</p></div></details></div>
+
+<div class="ex"><div class="t">Example 2: car frame straightener, \(F_{DB}=3.5\) kN, chain angles 48.37° and 60.95°</div>
+<details><summary>Solution</summary><div class="sol">
+<p>The angles come from the geometry: \(\tan^{-1}(450/400)=48.37^\circ\) and \(\tan^{-1}(450/250)=60.95^\circ\). Then the y-equation contains only \(F_{BC}\) and the cylinder force:</p>
+\[F_{BC}=\frac{3500\sin48.37^\circ}{\sin60.95^\circ}=2993\ \mathrm N,\qquad F_{BA}=2993\cos60.95^\circ+3500\cos48.37^\circ=3779\ \mathrm N\]
+<p class="ans">\(F_{BC}\approx2.99\) kN, \(F_{BA}\approx3.78\) kN</p></div></details></div>
+
+<div class="ex"><div class="t">Example 3: drum, W = 9000 N, each cord max 8000 N, symmetric cords. Smallest angle \(\theta\)?</div>
+<details><summary>Solution</summary><div class="sol">
+<p>By symmetry the two tensions are equal. Vertically: \(9000-2T\sin\theta=0\). At the limit \(T=8000\):</p>
+\[\sin\theta=\frac{9000}{16000}\Rightarrow\theta=34.2^\circ\]
+<p>A smaller angle means a larger tension, so the cords would break.</p>
+<p class="ans">\(\theta_{min}=34.2^\circ\)</p></div></details></div>
+
+<div class="ex"><div class="t">Example 4: 12 kg traffic light, AC at 12°, AB on a 7-24-25 slope</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(\sum F_x:\ F_{AC}\cos12^\circ-\tfrac{24}{25}F_{AB}=0\); \(\ \sum F_y:\ F_{AC}\sin12^\circ+\tfrac{7}{25}F_{AB}-117.72=0\).</p>
+<p>From (1), \(F_{AC}=\dfrac{24F_{AB}}{25\cos12^\circ}\). Substitute into (2): \(F_{AB}\left(\tfrac{24}{25}\tan12^\circ+\tfrac{7}{25}\right)=117.72\).</p>
+<p class="ans">\(F_{AB}=243\) N, \(F_{AC}=239\) N</p></div></details></div>
+
+<div class="ex"><div class="t">Example 5: flower pot, max 250 N in either cable (AB on a 3-4-5 slope, AC at 60°)</div>
+<details><summary>Solution</summary><div class="sol">
+<p>x: \(F_{AC}\cos60^\circ=\tfrac35F_{AB}\Rightarrow F_{AC}=\tfrac65F_{AB}\). So AC carries more and reaches 250 N first: \(F_{AB}=208.3\) N.</p>
+<p>y: \(W=\tfrac45(208.3)+250\sin60^\circ=166.7+216.5=383.2\) N, so \(m=383.2/9.81\).</p>
+<p class="ans">\(m_{max}=39.1\) kg</p></div></details></div>
+</div>
+
+<h2>Practice problems</h2>
+<div class="prob" data-k="L02-p1"><p class="q"><b>P1.</b> A 500 N weight hangs from ring A. Cable AB goes up-left at 30° above horizontal, cable AC up-right at 45° above horizontal. Find both tensions.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>x: \(-T_{AB}\cos30^\circ+T_{AC}\cos45^\circ=0\)<br>y: \(T_{AB}\sin30^\circ+T_{AC}\sin45^\circ-500=0\)</p>
+<p>From x: \(T_{AC}=1.2247\,T_{AB}\). Into y: \(T_{AB}(0.5+0.866)=500\Rightarrow T_{AB}=366.0\) N, \(T_{AC}=448.3\) N.</p>
+<p class="ans">\(T_{AB}=366\) N, \(T_{AC}=448\) N</p></div></details></div>
+
+<div class="prob" data-k="L02-p2"><p class="q"><b>P2.</b> A 10 kg lamp hangs at A. Cord AC goes up-left at 60° above horizontal. A horizontal spring AB (k = 800 N/m, unstretched length 0.4 m) pulls A to the right. Find the cord tension and the spring's stretched length.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>y: \(T\sin60^\circ=98.1\Rightarrow T=113.3\) N. x: \(F_s=T\cos60^\circ=56.6\) N.</p>
+<p>Stretch \(s=F_s/k=56.6/800=0.0708\) m, so the length is \(0.4+0.0708=0.471\) m.</p>
+<p class="ans">T = 113 N; spring length 0.471 m</p></div></details></div>
+
+<div class="prob" data-k="L02-p3"><p class="q"><b>P3.</b> Cable AB goes up-left at 40° above horizontal. Cable AC goes up-right with slope 3 (vertical) : 4 (horizontal). Each cable can take 600 N. What is the largest weight W that can hang from A?</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>x: \(T_{AB}\cos40^\circ=\tfrac45T_{AC}\Rightarrow T_{AC}=0.958\,T_{AB}\). So AB carries more: set \(T_{AB}=600\) N, giving \(T_{AC}=574.5\) N (&lt; 600 ✓).</p>
+<p>y: \(W=600\sin40^\circ+\tfrac35(574.5)=385.7+344.7=730.4\) N</p>
+<p class="ans">\(W_{max}\approx730\) N</p></div></details></div>
+</section>
+
+<section class="view" id="L03" data-nav="3 · Kinematics of a particle" data-group="Particle dynamics">
+<h1>Lecture 3: Kinematics of a particle</h1>
+<p class="lead">Kinematics describes motion without asking what causes it. Four quantities, \(t, s, v, a\), are linked by derivatives. If you know how two of them depend on each other, you can find the rest by differentiating or integrating. For curved motion you pick the coordinate system that fits the problem: x-y, n-t (path known) or r-θ (rotating arm).</p>
+<div class="meta"><span class="chip">Basis of L4–L6 and L11</span></div>
+
+<div class="sub" data-k="L03-s1">
+<h3>3.1 Rectilinear motion</h3>
+<div class="box"><div class="t">The three relations: pick the one with the quantities you have and need</div>
+\[v=\frac{ds}{dt}\quad(s,v,t)\qquad a=\frac{dv}{dt}\quad(v,a,t)\qquad a\,ds=v\,dv\quad(s,v,a)\]</div>
+<ul><li>\(a\) given as a function of \(t\) → integrate \(dv=a\,dt\), then \(ds=v\,dt\).</li>
+<li>\(a\) given as a function of \(s\) or \(v\) → use \(a\,ds=v\,dv\) and separate the variables.</li>
+<li><b>Only if \(a\) is constant</b>: \(v=v_0+a_ct,\ s=s_0+v_0t+\tfrac12a_ct^2,\ v^2=v_0^2+2a_c(s-s_0)\). The lecturer warns that students use these far too eagerly.</li></ul>
+<div class="warn"><div class="t">Velocity ≠ speed, displacement ≠ distance</div>If \(v\) changes sign during the interval, the particle turns around. The total distance is then the sum of the separate legs: find the times where \(v=0\) and add \(|\Delta s|\) for each leg.</div>
+<p><b>Graphs</b>: the area under the \(a\)–\(t\) curve is \(\Delta v\), and the area under \(v\)–\(t\) is \(\Delta s\). For an \(a\)–\(s\) graph, \(\int a\,ds=\tfrac12(v_2^2-v_1^2)\). For a \(v\)–\(s\) graph, \(a=v\,dv/ds\) (value × slope).</p>
+<div class="ex"><div class="t">Slide example 1: \(v=(0.9t^2+0.6t)\) m/s, \(s=0\) at \(t=0\). Find \(s\) and \(a\) at \(t=3\) s.</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(s=\int_0^t(0.9t^2+0.6t)\,dt=0.3t^3+0.3t^2\Rightarrow s(3)=8.1+2.7=10.8\) m</p>
+<p>\(a=dv/dt=1.8t+0.6\Rightarrow a(3)=6.0\ \mathrm{m/s^2}\)</p>
+<p class="ans">s = 10.8 m, a = 6.0 m/s²</p></div></details></div>
+</div>
+
+<div class="sub" data-k="L03-s2">
+<h3>3.2 Curvilinear motion in x-y: projectiles</h3>
+<p>Treat x and y as two separate rectilinear motions sharing the same time \(t\). For a projectile (no air resistance): \(a_x=0\), \(a_y=-g\).</p>
+<div class="box"><div class="t">Projectile equations (origin at launch, \(v_0\) at angle \(\theta_0\))</div>
+\[x=v_0\cos\theta_0\,t,\qquad y=v_0\sin\theta_0\,t-\tfrac12gt^2,\qquad v_y=v_0\sin\theta_0-gt\]
+<p style="margin:4px 0 0">Max height where \(v_y=0\). Speed \(v=\sqrt{v_x^2+v_y^2}\), direction \(\tan^{-1}(v_y/v_x)\).</p></div>
+<div class="ex"><div class="t">Slide example 3: wood chips leave at 7.5 m/s, 30° up. Pile peak 6 m away horizontally. Height h?</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(v_x=7.5\cos30^\circ=6.495\) m/s, so \(t=6/6.495=0.924\) s.</p>
+<p>\(y=7.5\sin30^\circ(0.924)-4.905(0.924)^2=3.464-4.186=-0.722\) m, i.e. 0.722 m <i>below</i> the tube.</p>
+<p>The figure (not readable in the text version) puts the tube 2.1 m above the ground, as in the Hibbeler original. Then \(h=2.1-0.722\).</p>
+<p class="ans">h ≈ 1.38 m (if the tube is at 2.1 m)</p></div></details></div>
+</div>
+
+<div class="sub" data-k="L03-s3">
+<h3>3.3 Normal-tangential (n-t) coordinates</h3>
+<p>Use these when the <b>path is known</b> (a road, a rail, a circle). The velocity is always tangent to the path.</p>
+<div class="box"><div class="t">n-t components</div>
+\[a_t=\frac{dv}{dt}\ (\text{change of speed}),\qquad a_n=\frac{v^2}{\rho}\ (\text{change of direction, toward the centre}),\qquad a=\sqrt{a_t^2+a_n^2}\]
+\[\rho=\frac{\left[1+(f'(x))^2\right]^{3/2}}{|f''(x)|}\quad\text{for a path }y=f(x);\qquad \rho=r\text{ for a circle}\]</div>
+<p>If \(a_t\) is given as a function of \(s\), use \(a_t\,ds=v\,dv\) (exercise 3, task 4).</p>
+<div class="ex"><div class="t">Slide example 4: skier on \(y=\tfrac{1}{20}x^2\) at \(x=10\) m, \(v=6\) m/s, \(\dot v=2\ \mathrm{m/s^2}\)</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(y'=x/10=1\) at \(x=10\), so the velocity is at \(\tan^{-1}1=45^\circ\). \(\ y''=1/10\).</p>
+\[\rho=\frac{(1+1^2)^{3/2}}{1/10}=10\cdot2^{3/2}=28.28\ \mathrm m,\qquad a_n=\frac{6^2}{28.28}=1.273\ \mathrm{m/s^2}\]
+<p>\(a=\sqrt{2^2+1.273^2}=2.37\ \mathrm{m/s^2}\), at \(\tan^{-1}(2/1.273)=57.5^\circ\) measured from the normal direction.</p>
+<p class="ans">θ = 45°, a = 2.37 m/s²</p></div></details></div>
+</div>
+
+<div class="sub" data-k="L03-s4">
+<h3>3.4 Cylindrical (polar) coordinates</h3>
+<p>Use these when the particle rides on a <b>rotating arm</b> or the path is given as \(r(\theta)\). Dots mean time derivatives: \(\omega=\dot\theta,\ \alpha=\ddot\theta\).</p>
+<div class="box"><div class="t">r-θ components</div>
+\[v_r=\dot r,\quad v_\theta=r\dot\theta,\qquad a_r=\ddot r-r\dot\theta^2,\quad a_\theta=r\ddot\theta+2\dot r\dot\theta\]</div>
+<div class="warn"><div class="t">Common mistakes</div><ul style="margin:0"><li>Forgetting the \(-r\dot\theta^2\) term (centripetal) or the \(2\dot r\dot\theta\) term (Coriolis).</li>
+<li>If \(r=r(\theta)\), use the chain rule: \(\dot r=\frac{dr}{d\theta}\dot\theta\), \(\ddot r=\frac{d^2r}{d\theta^2}\dot\theta^2+\frac{dr}{d\theta}\ddot\theta\).</li>
+<li>Mixing mm and m, or degrees and radians. \(\theta\) must be in radians.</li></ul></div>
+<div class="ex"><div class="t">Slide example 5: \(\theta=t^3\) rad, \(r=100t^2\) mm. Velocity and acceleration of collar B at \(t=1\) s.</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(\dot\theta=3t^2=3,\ \ddot\theta=6t=6;\ \ r=100,\ \dot r=200t=200,\ \ddot r=200\) (mm units).</p>
+<p>\(v_r=200,\ v_\theta=100(3)=300\Rightarrow v=\sqrt{200^2+300^2}=361\) mm/s</p>
+<p>\(a_r=200-100(9)=-700,\ a_\theta=100(6)+2(200)(3)=1800\Rightarrow a=1931\) mm/s²</p>
+<p>Directions: \(\theta=1\) rad \(=57.3^\circ\). The velocity is \(\tan^{-1}(300/200)=56.3^\circ\) from the r-axis, so 114° from +x in total.</p>
+<p class="ans">v = 361 mm/s, a = 1.93 m/s²</p></div></details></div>
+</div>
+
+<h2>Practice problems</h2>
+<div class="prob" data-k="L03-p1"><p class="q"><b>P1.</b> A particle moves with \(a=(2t-4)\ \mathrm{m/s^2}\), and at \(t=0\): \(v=3\) m/s, \(s=0\). Find \(v\) and \(s\) at \(t=5\) s, and the total distance travelled.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(v=3+\int_0^t(2t-4)dt=t^2-4t+3=(t-1)(t-3)\). So \(v(5)=8\) m/s.</p>
+<p>\(s=\tfrac13t^3-2t^2+3t\): \(s(1)=1.333,\ s(3)=0,\ s(5)=6.667\) m.</p>
+<p>The particle turns at \(t=1\) and \(t=3\): distance \(=1.333+1.333+6.667=9.33\) m.</p>
+<p class="ans">v = 8 m/s, s = 6.67 m, distance = 9.33 m</p></div></details></div>
+
+<div class="prob" data-k="L03-p2"><p class="q"><b>P2.</b> A boat cuts its engine at 20 m/s and then decelerates as \(a=-0.5v\). How far does it travel before slowing to 5 m/s?</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(a\) depends on \(v\) and we want \(s\), so use \(a\,ds=v\,dv\): \(-0.5v\,ds=v\,dv\Rightarrow ds=-2\,dv\).</p>
+<p>\(s=-2(5-20)=30\) m.</p>
+<p class="ans">30 m</p></div></details></div>
+
+<div class="prob" data-k="L03-p3"><p class="q"><b>P3.</b> A ball is kicked from the ground at 20 m/s, 35° above horizontal, towards a wall 25 m away. At what height does it hit the wall, and is it rising or falling?</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(t=25/(20\cos35^\circ)=1.526\) s. \(\ y=20\sin35^\circ(1.526)-4.905(1.526)^2=17.51-11.42=6.08\) m.</p>
+<p>\(v_y=11.47-9.81(1.526)=-3.50\) m/s, which is negative, so it's falling.</p>
+<p class="ans">6.08 m, falling</p></div></details></div>
+
+<div class="prob" data-k="L03-p4"><p class="q"><b>P4.</b> A car on a circular track of radius 100 m has speed 20 m/s, increasing at 3 m/s². Find the magnitude of its acceleration.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(a_t=3,\ a_n=20^2/100=4\Rightarrow a=\sqrt{9+16}=5\ \mathrm{m/s^2}\)</p>
+<p class="ans">5 m/s²</p></div></details></div>
+
+<div class="prob" data-k="L03-p5"><p class="q"><b>P5.</b> A collar slides along a rotating arm with \(r=(0.5+0.1t^2)\) m and \(\theta=2t\) rad. Find \(v\) and \(a\) at \(t=2\) s.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(r=0.9,\ \dot r=0.2t=0.4,\ \ddot r=0.2;\ \ \dot\theta=2,\ \ddot\theta=0\)</p>
+<p>\(v_r=0.4,\ v_\theta=0.9(2)=1.8\Rightarrow v=1.84\) m/s</p>
+<p>\(a_r=0.2-0.9(4)=-3.4,\ a_\theta=0+2(0.4)(2)=1.6\Rightarrow a=3.76\ \mathrm{m/s^2}\)</p>
+<p class="ans">v = 1.84 m/s, a = 3.76 m/s²</p></div></details></div>
+</section>
+
+<section class="view" id="L04" data-nav="4 · Particle: force &amp; acceleration" data-group="Particle dynamics">
+<h1>Lecture 4: Kinetics of a particle, part 1 (force and acceleration)</h1>
+<p class="lead">Now the acceleration has a cause: \(\sum F=ma\). Draw the FBD (forces) and the kinetic diagram (\(m\mathbf a\)), then write Newton's law in whichever coordinates fit the motion: x-y, n-t or r-θ.</p>
+<div class="meta"><span class="chip">Section B type</span><span class="chip">Kinematics from L3</span></div>
+
+<div class="sub" data-k="L04-s1">
+<h3>4.1–4.3 Principles, FBD + KD, friction</h3>
+<div class="box"><div class="t">Method</div>
+<ol style="margin:0"><li>FBD: weight \(mg\), normal force \(N\), friction, cable and spring forces, applied loads.</li>
+<li>KD: \(m a_x, m a_y\) (or \(ma_t, ma_n\), or \(ma_r, ma_\theta\)), drawn in the direction you assume is positive.</li>
+<li>FBD side = KD side, one equation per direction.</li>
+<li>Extra equations come from kinematics (L3) when \(a\) varies.</li></ol></div>
+<p><b>Friction</b>: \(F_\mu=\mu N\), tangent to the surface and opposing the (relative) motion. Static \(\mu_s\) applies when nothing slides (it's the <i>maximum</i> available); kinetic \(\mu_k\lt\mu_s\) once it slides.</p>
+<div class="warn"><div class="t">N is not always mg!</div>Find \(N\) from the equation perpendicular to the surface. Inclines, pulling at an angle, and pushing down all change \(N\).</div>
+<div class="tip"><div class="t">Does it move at all?</div>If a force grows from zero (e.g. \(T=90t^2\)), first check whether static friction can hold the body: compare the driving force with \(\mu_sN\). Only once it's exceeded do you use \(\mu_k\) in \(\sum F=ma\).</div>
+<p>Gravitation: \(F=G\dfrac{m_1m_2}{r^2}\), \(G=66.73\times10^{-12}\ \mathrm{m^3/(kg\,s^2)}\). Near the Earth's surface this gives \(g\approx9.81\ \mathrm{m/s^2}\).</p>
+</div>
+
+<div class="sub" data-k="L04-s2">
+<h3>4.4 x-y coordinates (tilt the axes on slopes)</h3>
+<div class="ex"><div class="t">Slide example 2: 10 kg cannon ball shot up at 50 m/s. Max height (a) without and (b) with drag \(F_D=0.01v^2\).</div>
+<details><summary>Solution</summary><div class="sol">
+<p><b>(a)</b> \(a=-g\) is constant: \(0=50^2-2(9.81)h\Rightarrow h=127.4\) m.</p>
+<p><b>(b)</b> Going up, drag acts down: \(-mg-0.01v^2=ma\), and \(a=v\,dv/dz\):</p>
+\[\int_0^h dz=\int_{50}^{0}\frac{-m\,v\,dv}{mg+0.01v^2}\ \Rightarrow\ h=\frac{m}{2(0.01)}\ln\!\left(1+\frac{0.01\cdot50^2}{mg}\right)=500\ln(1.2548)\]
+<p class="ans">(a) 127 m, (b) 114 m</p></div></details></div>
+<p>Slide example 3 (two coaches on a slope joined by a spring): with no braking, both coaches get the same \(a=g\sin\theta\), so the spring force is zero. With B braking, solve the whole system first for the common \(a\), then cut out coach A to find the spring force.</p>
+</div>
+
+<div class="sub" data-k="L04-s3">
+<h3>4.5 n-t coordinates (curved paths)</h3>
+<div class="box"><div class="t">Equations</div>
+\[\sum F_t=ma_t=m\frac{dv}{dt},\qquad \sum F_n=ma_n=m\frac{v^2}{\rho}\ (\text{toward the centre}),\qquad \sum F_b=0\]</div>
+<div class="ex"><div class="t">Slide example 4: banked curve, no friction. Required angle?</div>
+<details><summary>Solution</summary><div class="sol">
+<p>n (horizontal, toward the centre): \(N\sin\theta=mv^2/\rho\). b (vertical): \(N\cos\theta-mg=0\).</p>
+<p>Divide: \(\tan\theta=\dfrac{v^2}{g\rho}\).</p>
+<p class="ans">\(\theta=\tan^{-1}\left(\dfrac{v^2}{g\rho}\right)\)</p></div></details></div>
+<div class="tip"><div class="t">Vertical circles (pendulum, Tarzan, loop)</div>Get \(v\) from energy (L5), then use the n-equation for the tension or normal force: at the bottom \(T-mg=mv^2/r\), at the top of a loop \(N+mg=mv^2/r\).</div>
+</div>
+
+<div class="sub" data-k="L04-s4">
+<h3>4.6 Cylindrical coordinates</h3>
+<p>\(\sum F_r=m(\ddot r-r\dot\theta^2)\), \(\sum F_\theta=m(r\ddot\theta+2\dot r\dot\theta)\). Forces such as the normal force from a guide act along the path's tangent or normal, not along r and θ. The angle \(\psi\) between the radial line and the tangent is</p>
+\[\tan\psi=\frac{r}{dr/d\theta}\]
+<div class="ex"><div class="t">Slide example 6: 2 kg particle, \(r=3t^2\), \(\theta=0.5t\), frictionless rail. Tangential force F at \(t=1\) s?</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(t=2\theta\Rightarrow r=12\theta^2\), \(dr/d\theta=24\theta=12\) at \(\theta=0.5\), \(r=3\): \(\psi=\tan^{-1}(3/12)=14.04^\circ\).</p>
+<p>\(\dot r=6,\ \ddot r=6,\ \dot\theta=0.5,\ \ddot\theta=0\): \(a_r=6-3(0.25)=5.25\), \(a_\theta=2(6)(0.5)=6\).</p>
+<p>\(F\cos\psi-N\sin\psi=2(5.25)\), \(\ F\sin\psi+N\cos\psi=2(6)\). Solving (multiply by \(\cos\psi\), \(\sin\psi\) and add): \(F=10.5\cos\psi+12\sin\psi\).</p>
+<p class="ans">F = 13.1 N</p></div></details></div>
+</div>
+
+<h2>Practice problems</h2>
+<div class="prob" data-k="L04-p1"><p class="q"><b>P1.</b> A 40 kg crate at rest on a floor (\(\mu_k=0.25\)) is pushed with P = 300 N directed 20° <i>below</i> horizontal. Find its speed after 4 s. (Assume it moves.)</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>y: \(N-392.4-300\sin20^\circ=0\Rightarrow N=495.0\) N. That's not \(mg\)!</p>
+<p>x: \(300\cos20^\circ-0.25(495.0)=40a\Rightarrow a=(281.9-123.8)/40=3.95\ \mathrm{m/s^2}\)</p>
+<p>\(v=at=15.8\) m/s</p>
+<p class="ans">15.8 m/s</p></div></details></div>
+
+<div class="prob" data-k="L04-p2"><p class="q"><b>P2.</b> Maximum speed of a car on a flat curve of radius 50 m if \(\mu_s=0.6\)?</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>n: \(\mu_sN=mv^2/\rho\) with \(N=mg\Rightarrow v=\sqrt{\mu_sg\rho}=\sqrt{0.6(9.81)(50)}\)</p>
+<p class="ans">17.2 m/s (62 km/h)</p></div></details></div>
+
+<div class="prob" data-k="L04-p3"><p class="q"><b>P3.</b> A 0.5 kg ball on a 0.8 m string moves in a vertical circle. At the top its speed is 4 m/s. Find the string tension there.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>At the top both \(T\) and \(mg\) point to the centre: \(T+mg=mv^2/r\Rightarrow T=0.5(16/0.8-9.81)\)</p>
+<p class="ans">T = 5.10 N</p></div></details></div>
+
+<div class="prob" data-k="L04-p4"><p class="q"><b>P4.</b> Block A (10 kg) on a horizontal table (\(\mu_k=0.2\)) is tied over a small frictionless pulley to block B (5 kg) hanging freely. Find the acceleration and the cord tension.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>A: \(T-0.2(98.1)=10a\). B: \(49.05-T=5a\). Adding: \(49.05-19.62=15a\Rightarrow a=1.962\ \mathrm{m/s^2}\)</p>
+<p>\(T=5(9.81-1.962)=39.2\) N</p>
+<p class="ans">a = 1.96 m/s², T = 39.2 N</p></div></details></div>
+
+<div class="prob" data-k="L04-p5"><p class="q"><b>P5.</b> At what angle should a frictionless curve of radius 120 m be banked for a design speed of 90 km/h?</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(v=25\) m/s. \(\ \theta=\tan^{-1}\dfrac{25^2}{9.81(120)}=\tan^{-1}0.531\)</p>
+<p class="ans">θ = 28.0°</p></div></details></div>
+</section>
+
+<section class="view" id="L05" data-nav="5 · Particle: work &amp; energy" data-group="Particle dynamics">
+<h1>Lecture 5: Kinetics of a particle, part 2 (work and energy)</h1>
+<p class="lead">If a problem links <b>force, speed and distance</b> (but not time), energy is the short route. Integrating \(F_t=ma_t\) along the path gives \(T_1+\sum U_{1-2}=T_2\). You compare two states, and the accelerations never appear.</p>
+<div class="meta"><span class="chip">Section B type</span><span class="chip">Often combined with \(\sum F_n=ma_n\)</span></div>
+
+<div class="sub" data-k="L05-s1">
+<h3>5.1 Work of a force</h3>
+<div class="box"><div class="t">Work [J = Nm]</div>
+\[U_{1-2}=\int_{s_1}^{s_2}F\cos\theta\,ds\quad\Rightarrow\quad U=F\,s\cos\theta\ \text{(constant force)}\]
+<ul style="margin:4px 0 0"><li>Weight: \(U_W=-W\,\Delta y\) (negative when the body rises).</li>
+<li>Spring on the body: \(U_s=-\left(\tfrac12ks_2^2-\tfrac12ks_1^2\right)\), where \(s\) is the stretch, not the position.</li>
+<li>Friction: \(U=-\mu_kN\,s\). It's always negative.</li>
+<li>Normal force, or any force perpendicular to the motion (e.g. a pendulum string): \(U=0\).</li></ul></div>
+<div class="warn"><div class="t">Spring work trap</div>Use \(s_1, s_2\) = stretch from the <b>unstretched</b> length. If the spring starts already stretched 0.5 m and stretches 2 m more, then \(s_1=0.5\) and \(s_2=2.5\), not 0 and 2.</div>
+</div>
+
+<div class="sub" data-k="L05-s2">
+<h3>5.2 Principle of work and energy</h3>
+<div class="box"><div class="t">Principle</div>
+\[T_1+\sum U_{1-2}=T_2,\qquad T=\tfrac12mv^2\]</div>
+<p>This replaces \(F_t=ma_t\). For normal forces you still need \(\sum F_n=mv^2/\rho\): get \(v\) from energy first, then the force.</p>
+<div class="ex"><div class="t">Slide example 3: 1750 kg car at 6 m/s locks its wheels going down a 10° slope, \(\mu_k=0.5\). Skid distance?</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(N=mg\cos10^\circ=16\,907\) N, friction \(F=0.5N=8453\) N (up the slope).</p>
+<p>Weight does positive work going downhill: \(mg\sin10^\circ\,s=2981\,s\).</p>
+\[\tfrac12(1750)(6^2)+2981\,s-8453\,s=0\Rightarrow 31\,500=5472\,s\]
+<p class="ans">s = 5.76 m</p></div></details></div>
+</div>
+
+<div class="sub" data-k="L05-s3">
+<h3>5.3 Power and efficiency</h3>
+<div class="box"><div class="t">Power [W = J/s]</div>
+\[P=\frac{dU}{dt}=F\,v,\qquad \epsilon=\frac{P_{out}}{P_{in}}\lt1\quad(1\text{ hp}=746\text{ W})\]</div>
+<div class="ex"><div class="t">Slide example 4: 2000 kg car climbs a 7° hill at 100 km/h, \(\epsilon=0.65\). Engine input power?</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Constant speed, so \(F=mg\sin7^\circ=2391\) N (the slide writes \(\cos83^\circ\), which is the same). \(v=27.78\) m/s.</p>
+<p>\(P_{out}=2391(27.78)=66.4\) kW, so \(P_{in}=66.4/0.65\).</p>
+<p class="ans">\(P_{in}\approx102\) kW</p></div></details></div>
+<p>Electrical: \(P=UI\), so a motor needing 2.5 kW on 230 V draws 10.9 A (exercise 5, task 2).</p>
+</div>
+
+<div class="sub" data-k="L05-s4">
+<h3>5.4 Conservation of energy</h3>
+<p>If only <b>conservative</b> forces (weight, springs) do work:</p>
+<div class="box"><div class="t">Conservation of energy</div>
+\[T_1+V_1=T_2+V_2,\qquad V_g=W\,y\ (\pm\text{ from the datum}),\qquad V_e=\tfrac12ks^2\ (\text{always}\ge0)\]</div>
+<p>\(V_g\) and \(V_e\) are <b>not on the formula sheet</b>. Choose a datum (often the start or the lowest point): heights above it are positive, heights below are negative.</p>
+<div class="ex"><div class="t">Slide example 5: 1800 kg block at 0.5 m/s hits two nested springs. Outer \(k_1=5000\) N/m compresses 0.2 m, inner \(k_2\) compresses 0.15 m. Find \(k_2\).</div>
+<details><summary>Solution</summary><div class="sol">
+\[\tfrac12(1800)(0.5^2)=\tfrac12(5000)(0.2^2)+\tfrac12k_2(0.15^2)\Rightarrow225=100+0.01125k_2\]
+<p class="ans">k₂ = 11.1 kN/m</p></div></details></div>
+<div class="ex"><div class="t">Slide example 6: 8000 kg plane on 20 m cables released at 60°, hits the ground at 15°. Speed and max cable tension?</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Datum at the pivot. \(-mg(20\cos60^\circ)=\tfrac12mv^2-mg(20\cos15^\circ)\Rightarrow v^2=2(9.81)(20)(\cos15^\circ-\cos60^\circ)\), so \(v=13.52\) m/s.</p>
+<p>n-direction at impact: \(T-mg\cos15^\circ=mv^2/20\Rightarrow T=75.8+73.1\) kN.</p>
+<p class="ans">v = 13.5 m/s, T ≈ 149 kN</p></div></details></div>
+</div>
+
+<h2>Practice problems</h2>
+<div class="prob" data-k="L05-p1"><p class="q"><b>P1.</b> A 5 kg block slides 4 m from rest down a 30° incline with \(\mu_k=0.2\). Speed at the bottom?</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(N=mg\cos30^\circ=42.48\) N. Work: weight \(+49.05\sin30^\circ(4)=98.1\) J, friction \(-0.2(42.48)(4)=-33.98\) J.</p>
+<p>\(0+98.1-33.98=\tfrac12(5)v^2\Rightarrow v^2=25.65\)</p>
+<p class="ans">v = 5.06 m/s</p></div></details></div>
+
+<div class="prob" data-k="L05-p2"><p class="q"><b>P2.</b> A 2 kg block is dropped from 0.5 m above a vertical spring (k = 2000 N/m). Find the maximum compression.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>Datum at the final lowest point. The block falls \(0.5+x\), and the spring gains \(\tfrac12kx^2\):</p>
+\[2(9.81)(0.5+x)=\tfrac12(2000)x^2\Rightarrow1000x^2-19.62x-9.81=0\]
+<p>The positive root is \(x=0.109\) m.</p>
+<p class="ans">x = 109 mm</p></div></details></div>
+
+<div class="prob" data-k="L05-p3"><p class="q"><b>P3.</b> An 800 kg lift rises at a constant 2 m/s. The motor efficiency is 0.8. Find the input power.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(P_{out}=Fv=800(9.81)(2)=15.7\) kW, so \(P_{in}=15.7/0.8\).</p>
+<p class="ans">19.6 kW</p></div></details></div>
+
+<div class="prob" data-k="L05-p4"><p class="q"><b>P4.</b> A frictionless roller-coaster car starts from rest at height h and goes round a vertical loop of radius 10 m. Find the minimum h.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>At the top, at the limit \(N=0\): \(mg=mv^2/r\Rightarrow v_{top}^2=gr\).</p>
+<p>Energy from the start to the top (height \(2r\)): \(mgh=mg(2r)+\tfrac12m(gr)\Rightarrow h=2.5r\).</p>
+<p class="ans">h = 25 m</p></div></details></div>
+
+<div class="prob" data-k="L05-p5"><p class="q"><b>P5.</b> A 2 kg pendulum bob on a 1.2 m string is released from rest with the string horizontal. Find the tension at the lowest point.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>Energy: \(v^2=2gL\). n: \(T-mg=mv^2/L=2mg\Rightarrow T=3mg\), which is independent of \(L\).</p>
+<p class="ans">T = 58.9 N</p></div></details></div>
+</section>
+
+<section class="view" id="L06" data-nav="6 · Particle: impulse &amp; momentum" data-group="Particle dynamics">
+<h1>Lecture 6: Kinetics of a particle, part 3 (impulse and momentum)</h1>
+<p class="lead">Integrate \(F=m\,dv/dt\) over <b>time</b> and you get impulse = change of momentum. Use it when the problem links force, speed and time, and for collisions, where huge forces act for a tiny time and only the momentum bookkeeping matters.</p>
+<div class="meta"><span class="chip">Section B type</span><span class="chip">Extended to rigid bodies in L14</span></div>
+
+<div class="sub" data-k="L06-s1">
+<h3>6.1 Linear impulse and momentum</h3>
+<div class="box"><div class="t">Principle (apply in x and y separately)</div>
+\[m v_1+\sum\int_{t_1}^{t_2}F\,dt=m v_2,\qquad L=mv,\quad I=\int F\,dt\ (=F\Delta t\text{ if constant})\]</div>
+<p><b>Impulsive</b> forces are large and short (impacts). <b>Non-impulsive</b> forces (weight, small friction) can often be neglected during the impact, but not during a long push.</p>
+<div class="ex"><div class="t">Slide example 1: 100 kg rock at rest on a smooth surface, towed by 200 N at 45° for 10 s</div>
+<details><summary>Solution</summary><div class="sol">
+<p>x: \(0+200\cos45^\circ(10)=100v\Rightarrow v=14.1\) m/s</p>
+<p>y (no vertical motion): \(N(10)+200\sin45^\circ(10)-981(10)=0\Rightarrow N=839.6\) N</p>
+<p class="ans">v = 14.1 m/s, N = 840 N</p></div></details></div>
+<div class="ex"><div class="t">Slide example 2: 1200 kg car hits a wall at 1.2 m/s, crash lasts 0.06 s. Wall force with (a) no brakes, (b) wheels sliding, μ = 0.3</div>
+<details><summary>Solution</summary><div class="sol">
+<p>(a) \(1200(1.2)-F(0.06)=0\Rightarrow F=24\) kN.</p>
+<p>(b) Friction \(0.3(11\,772)=3532\) N also stops the car: \(1440-0.06F-0.06(3532)=0\Rightarrow F=20.5\) kN.</p>
+<p class="ans">(a) 24.0 kN, (b) 20.5 kN</p></div></details></div>
+</div>
+
+<div class="sub" data-k="L06-s2">
+<h3>6.2 Central direct impact</h3>
+<div class="box"><div class="t">Two equations, two unknowns \((v_A)_2,(v_B)_2\)</div>
+\[m_A(v_A)_1+m_B(v_B)_1=m_A(v_A)_2+m_B(v_B)_2\]
+\[e=\frac{(v_B)_2-(v_A)_2}{(v_A)_1-(v_B)_1}\qquad(0\le e\le1)\]
+<p style="margin:4px 0 0">\(e=1\): elastic (they bounce apart, kinetic energy conserved). \(e=0\): plastic (they stick together and move with a common velocity).</p></div>
+<div class="warn"><div class="t">Signs!</div>Choose one positive direction and give every velocity its sign. A body moving left has a negative \(v\). Keep the A/B order in \(e\) exactly as written.</div>
+<div class="ex"><div class="t">Slide example 3: A = 2 kg at 5 m/s → B = 4 kg at 2 m/s ←, e = 0.4</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Momentum: \(2(5)+4(-2)=2v_A+4v_B\Rightarrow 2=2v_A+4v_B\)</p>
+<p>Restitution: \(0.4=\dfrac{v_B-v_A}{5-(-2)}\Rightarrow v_B-v_A=2.8\)</p>
+<p>Solving: \(v_A=-1.53\) m/s, \(v_B=1.27\) m/s.</p>
+<p class="ans">A: 1.53 m/s to the left, B: 1.27 m/s to the right</p></div></details></div>
+</div>
+
+<div class="sub" data-k="L06-s3">
+<h3>6.3 Central oblique impact</h3>
+<p>Put the x-axis along the <b>line of impact</b> (through both centres) and the y-axis along the contact plane.</p>
+<ol><li>Split all velocities into x and y components.</li>
+<li><b>x</b>: conservation of momentum + coefficient of restitution → \((v_{Ax})_2,(v_{Bx})_2\).</li>
+<li><b>y</b>: each body keeps its own y-velocity (smooth contact, so there's no impulse in y).</li>
+<li>Recombine: \(v=\sqrt{v_x^2+v_y^2}\), \(\theta=\tan^{-1}(v_y/v_x)\).</li></ol>
+</div>
+
+<div class="sub" data-k="L06-s4">
+<h3>6.4 Angular impulse and momentum</h3>
+<div class="box"><div class="t">Angular momentum about O</div>
+\[(H_O)_z=d\,(mv),\qquad \sum M_O=\dot H_O,\qquad (H_O)_1+\sum\int M_O\,dt=(H_O)_2\]
+<p style="margin:4px 0 0">If \(\sum M_O=0\) (e.g. a cable pulled through O, or a central force): \(H_O\) is conserved, so \(r_1(v_\theta)_1=r_2(v_\theta)_2\).</p></div>
+<div class="ex"><div class="t">Slide example 5: 10 kg ball on a 0.5 m massless rod, torque \(M=(2t^2+4)\) Nm, initial speed 2 m/s. Speed at t = 2 s?</div>
+<details><summary>Solution</summary><div class="sol">
+\[0.5(10)(2)+\int_0^2(2t^2+4)dt=0.5(10)v_2\Rightarrow10+\left(\tfrac{16}{3}+8\right)=5v_2\]
+<p class="ans">v₂ = 14/3 ≈ 4.67 m/s</p></div></details></div>
+<div class="ex"><div class="t">Slide example 6: 600 kg cannon fires a 4 kg shell at 450 m/s, firing takes 0.03 s</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Momentum of the system: \(0=600v_c-4(450)\Rightarrow v_c=3\) m/s (recoil). Shell: \(F(0.03)=4(450)\Rightarrow F=60\) kN.</p>
+<p class="ans">3 m/s recoil, 60 kN average force</p></div></details></div>
+</div>
+
+<h2>Practice problems</h2>
+<div class="prob" data-k="L06-p1"><p class="q"><b>P1.</b> A 0.15 kg ball arrives at 40 m/s and leaves the bat at 50 m/s in the opposite direction. Contact time is 1 ms. Find the average force.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>Take the outgoing direction as positive: \(0.15(-40)+F(0.001)=0.15(50)\Rightarrow F=13.5\) kN.</p>
+<p class="ans">13.5 kN</p></div></details></div>
+
+<div class="prob" data-k="L06-p2"><p class="q"><b>P2.</b> A 1200 kg car at 15 m/s rear-ends a stationary 1800 kg car and they lock together. Find the common speed and the kinetic energy lost.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(e=0\): \(1200(15)=3000v\Rightarrow v=6\) m/s.</p>
+<p>\(\Delta T=\tfrac12(1200)(225)-\tfrac12(3000)(36)=135-54=81\) kJ</p>
+<p class="ans">6 m/s, 81 kJ lost</p></div></details></div>
+
+<div class="prob" data-k="L06-p3"><p class="q"><b>P3.</b> A (3 kg, +4 m/s) and B (2 kg, −2 m/s) collide head-on with e = 0.5. Find both velocities after the impact.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(12-4=3v_A+2v_B\); \(\ v_B-v_A=0.5(4-(-2))=3\).</p>
+<p>\(3v_A+2(v_A+3)=8\Rightarrow v_A=0.4,\ v_B=3.4\)</p>
+<p class="ans">v_A = 0.4 m/s, v_B = 3.4 m/s (both to the right)</p></div></details></div>
+
+<div class="prob" data-k="L06-p4"><p class="q"><b>P4.</b> A ball dropped from 2 m onto a floor with e = 0.7. How high does it bounce?</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>The floor doesn't move, so \(v_2=e\,v_1\). Height \(\propto v^2\), so \(h_2=e^2h_1=0.49(2)\).</p>
+<p class="ans">0.98 m</p></div></details></div>
+
+<div class="prob" data-k="L06-p5"><p class="q"><b>P5.</b> A puck on a smooth table circles on a string through a hole at O. At r = 0.5 m its speed is 2 m/s. The string is pulled in to r = 0.25 m. New speed? Then: a 5 kg block at rest on a smooth floor is pushed by F = 20t N for 3 s. Final speed?</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>The string force passes through O, so \(H_O\) is conserved: \(0.5(2)=0.25\,v\Rightarrow v=4\) m/s.</p>
+<p>Block: \(\int_0^3 20t\,dt=90\) N·s \(=5v\Rightarrow v=18\) m/s.</p>
+<p class="ans">4 m/s; 18 m/s</p></div></details></div>
+</section>
+
+<section class="view" id="L07" data-nav="7 · Vibrations" data-group="Particle dynamics">
+<h1>Lecture 7: Vibrations</h1>
+<p class="lead">This lecture covers one-degree-of-freedom vibrations: a mass on a spring, with or without a damper, with or without a periodic driving force. As the lecture summary says, everything starts from <b>identifying the type</b>. After that it's mostly substituting into the ready formulas on the sheet.</p>
+<div class="meta"><span class="chip">Section A + B</span><span class="chip">Formulas on sheet p.1–2</span></div>
+
+<div class="sub" data-k="L07-s0">
+<h3>7.5 The four types at a glance</h3>
+<table><tr><th></th><th>Free (no \(F(t)\))</th><th>Forced, \(F=F_0\sin\omega t\)</th></tr>
+<tr><th>Undamped</th><td>\(m\ddot x+kx=0\)</td><td>\(m\ddot x+kx=F_0\sin\omega t\)</td></tr>
+<tr><th>Viscous damped</th><td>\(m\ddot x+c\dot x+kx=0\)</td><td>\(m\ddot x+c\dot x+kx=F_0\sin\omega t\)</td></tr></table>
+<p>"Forced" requires a <b>periodic</b> force. A constant force (e.g. a 25 N pull that's then released) only sets the initial conditions.</p>
+<div class="box"><div class="t">Quantities you always need</div>
+\[p=\sqrt{\frac km}\ \text{[rad/s]},\qquad \tau=\frac{2\pi}{p},\qquad f=\frac{1}{\tau}=\frac{p}{2\pi}\ \text{[Hz]},\qquad c_c=2mp\]
+<p style="margin:4px 0 0"><b>Static deflection trick</b> (not on the sheet): if the weight deflects the spring by \(\delta_{st}\), then \(k=mg/\delta_{st}\) and \(p=\sqrt{g/\delta_{st}}\).</p></div>
+</div>
+
+<div class="sub" data-k="L07-s1">
+<h3>7.1 Undamped free vibration</h3>
+\[\ddot x+p^2x=0\ \Rightarrow\ x(t)=A\sin pt+B\cos pt=C\sin(pt+\varphi),\quad C=\sqrt{A^2+B^2}\]
+<p>Find A and B from the initial conditions: \(x(0)=B\) and \(\dot x(0)=Ap\).</p>
+<div class="warn"><div class="t">Measure x from the static equilibrium position</div>Then the weight and the static spring force cancel (\(k\delta_{st}=mg\)) and the equation is just \(m\ddot x+kx=0\). In this course the calculator must be in <b>radians</b> for \(\sin pt\).</div>
+<div class="ex"><div class="t">Slide example 1: simple pendulum, length l</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Tangential direction: \(-mg\sin\theta=ml\ddot\theta\). For small angles \(\sin\theta\approx\theta\): \(\ddot\theta+\frac{g}{l}\theta=0\).</p>
+<p class="ans">\(p=\sqrt{g/l},\quad \tau=2\pi\sqrt{l/g}\)</p></div></details></div>
+<div class="ex"><div class="t">Slide example 2: spring stretches 175 mm under 8 kg. Block pulled 100 mm down and given 1.5 m/s downward. Find y(t) and y(0.22 s).</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(k=8(9.81)/0.175=448.5\) N/m, \(p=\sqrt{448.5/8}=7.487\) rad/s, so \(\ddot y+56.06y=0\).</p>
+<p>\(B=y(0)=0.1\) m, \(A=v(0)/p=1.5/7.487=0.2003\) m.</p>
+\[y=0.2003\sin(7.487t)+0.1\cos(7.487t)\Rightarrow y(0.22)=0.1994-0.0076\]
+<p class="ans">y(0.22) ≈ 0.192 m (below equilibrium)</p></div></details></div>
+</div>
+
+<div class="sub" data-k="L07-s2">
+<h3>7.2 Viscous damped free vibration</h3>
+<p>Damper force \(F=c\dot x\) (c in N·s/m). Compare \(c\) with \(c_c=2mp\):</p>
+<table><tr><th>Case</th><th>Solution</th><th>Behaviour</th></tr>
+<tr><td>\(c\gt c_c\) overdamped</td><td>\(x=Ae^{\lambda_1t}+Be^{\lambda_2t}\)</td><td>creeps back, no oscillation</td></tr>
+<tr><td>\(c=c_c\) critically damped</td><td>\(x=(A+Bt)e^{-pt}\)</td><td>fastest return without oscillation</td></tr>
+<tr><td>\(c\lt c_c\) underdamped</td><td>\(x=De^{-\frac{c}{2m}t}\sin(p_dt+\phi)\)</td><td>decaying oscillation</td></tr></table>
+\[p_d=p\sqrt{1-(c/c_c)^2},\qquad \tau_d=\frac{2\pi}{p_d}\]
+<figure><div class="plot" data-plot="l7damp"></div><figcaption>Same start \(x_0=1\): underdamped (blue) oscillates inside the envelope \(e^{-ct/2m}\), critical (red) returns fastest without overshoot, overdamped (green) creeps.</figcaption></figure>
+<div class="ex"><div class="t">Slide example 3: m = 20 kg, k = 600 N/m, consecutive amplitudes 150 mm and 87 mm. Find c.</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Two peaks one period \(\tau_d\) apart: \(\dfrac{x_1}{x_2}=e^{\frac{c}{2m}\tau_d}\). With \(\tau_d=2\pi/(p\sqrt{1-(c/c_c)^2})\) and \(c_c=2mp\):</p>
+\[\ln\frac{x_1}{x_2}=\frac{2\pi(c/c_c)}{\sqrt{1-(c/c_c)^2}}\]
+<p>\(p=\sqrt{600/20}=5.477\), \(c_c=2(20)(5.477)=219.1\). \(\ \ln(0.15/0.087)=0.5447\Rightarrow c/c_c=0.0864\).</p>
+<p>Check: \(c\lt c_c\), so it's underdamped and the assumption holds ✓.</p>
+<p class="ans">c ≈ 18.9 N·s/m</p></div></details></div>
+</div>
+
+<div class="sub" data-k="L07-s3">
+<h3>7.3 Undamped forced vibration, resonance</h3>
+\[x=A\sin pt+B\cos pt+\underbrace{\frac{F_0/k}{1-(\omega/p)^2}\sin\omega t}_{x_p}\]
+<p>As \(\omega\to p\), the amplitude blows up: <b>resonance</b>. Avoid it. The amplitude formula gives a negative value when \(\omega\gt p\), which just means the motion is out of phase. Report its absolute value.</p>
+<div class="tip"><div class="t">Rotating unbalance (motor or fan on a beam)</div>An unbalanced mass \(m_0\) at eccentricity \(e\) spinning at \(\omega\) gives \(F_0=m_0e\omega^2\). The beam is the spring: \(k=m_{total}\,g/\delta_{st}\). This is exercise 7, tasks 4–5.</div>
+</div>
+
+<div class="sub" data-k="L07-s4">
+<h3>7.4 Viscous damped forced vibration (steady state)</h3>
+<p>The free part dies out. What remains is \(x_p=C'\sin(\omega t+\phi')\) (written as on the formula sheet; physically the response lags the force by \(\phi'\)) with</p>
+\[C'=\frac{F_0/k}{\sqrt{\left[1-(\omega/p)^2\right]^2+\left[2(c/c_c)(\omega/p)\right]^2}},\qquad \phi'=\tan^{-1}\frac{2(c/c_c)(\omega/p)}{1-(\omega/p)^2}\]
+</div>
+
+<h2>Practice problems</h2>
+<div class="prob" data-k="L07-p1"><p class="q"><b>P1.</b> m = 5 kg, k = 2000 N/m, released from x₀ = 50 mm with v₀ = 0.6 m/s. Find p, f, τ and the amplitude.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(p=\sqrt{2000/5}=20\) rad/s, \(f=20/2\pi=3.18\) Hz, \(\tau=0.314\) s.</p>
+<p>\(B=0.05,\ A=0.6/20=0.03\Rightarrow C=\sqrt{0.03^2+0.05^2}=0.0583\) m</p>
+<p class="ans">p = 20 rad/s, f = 3.18 Hz, τ = 0.314 s, C = 58.3 mm</p></div></details></div>
+
+<div class="prob" data-k="L07-p2"><p class="q"><b>P2.</b> m = 10 kg, k = 1000 N/m, c = 50 N·s/m. Classify the system and find the damped period. What happens if c = 200 or c = 250?</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(p=10\), \(c_c=2(10)(10)=200\). \(c/c_c=0.25\lt1\), so it's underdamped.</p>
+<p>\(p_d=10\sqrt{1-0.0625}=9.682\) rad/s, \(\tau_d=0.649\) s.</p>
+<p>c = 200: critically damped. c = 250: overdamped. Neither oscillates.</p>
+<p class="ans">Underdamped, τ_d = 0.649 s</p></div></details></div>
+
+<div class="prob" data-k="L07-p3"><p class="q"><b>P3.</b> A 20 kg machine on springs with k = 8000 N/m is driven by F = 100 sin(15t) N. Find the steady-state amplitude (a) undamped, (b) with c/c_c = 0.1. At what ω is resonance?</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(p=\sqrt{8000/20}=20\) rad/s, \(\omega/p=0.75\), \(F_0/k=0.0125\) m.</p>
+<p>(a) \(x_p=0.0125/(1-0.5625)=0.0286\) m.</p>
+<p>(b) \(C'=0.0125/\sqrt{0.4375^2+(2\cdot0.1\cdot0.75)^2}=0.0125/0.4625=0.0270\) m, \(\phi'=\tan^{-1}(0.15/0.4375)=18.9^\circ\).</p>
+<p>Resonance at \(\omega=p=20\) rad/s.</p>
+<p class="ans">(a) 28.6 mm, (b) 27.0 mm; resonance at 20 rad/s</p></div></details></div>
+
+<div class="prob" data-k="L07-p4"><p class="q"><b>P4.</b> A 2.5 kg ball stretches a spring 90 mm. What is the vibration frequency if a 5 kg ball hangs on the same spring instead?</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(k=2.5(9.81)/0.09=272.5\) N/m. With 5 kg: \(p=\sqrt{272.5/5}=7.38\) rad/s, \(f=1.17\) Hz, \(\tau=0.851\) s.</p>
+<p class="ans">f ≈ 1.17 Hz, τ ≈ 0.85 s</p></div></details></div>
+</section>
+<script>
+PLOTS.l7damp=()=>{const p=4;return P.svg({w:520,h:230,x:[0,4],y:[-1,1.15],step:1,labels:['t','x'],items:[
+ {fn:t=>[t,Math.exp(-0.6*t)],t:[0,4],color:'#9bb3e0',dash:1,width:1.2},{fn:t=>[t,-Math.exp(-0.6*t)],t:[0,4],color:'#9bb3e0',dash:1,width:1.2},
+ {fn:t=>{const pd=Math.sqrt(p*p-0.36);return [t,Math.exp(-0.6*t)*(Math.cos(pd*t)+0.6/pd*Math.sin(pd*t))]},t:[0,4],color:'#2457c5'},
+ {fn:t=>[t,(1+p*t)*Math.exp(-p*t)],t:[0,4],color:'#c0392b'},
+ {fn:t=>{const z=2.5,l1=-p*(z-Math.sqrt(z*z-1)),l2=-p*(z+Math.sqrt(z*z-1)),A=-l2/(l1-l2),B=1-A;return [t,A*Math.exp(l1*t)+B*Math.exp(l2*t)]},t:[0,4],color:'#1d7a3e'},
+ {text:'underdamped',at:[0.55,-0.75],color:'#2457c5',size:11},{text:'critical',at:[0.9,0.45],color:'#c0392b',size:11},{text:'overdamped',at:[2.2,0.62],color:'#1d7a3e',size:11}]})};
+</script>
+
+<section class="view" id="L08" data-nav="8 · Equilibrium of a rigid body" data-group="Statics II: structures">
+<h1>Lecture 8: Equilibrium of a rigid body</h1>
+<p class="lead">A rigid body has size, so where a force acts matters: it can make the body rotate. Equilibrium therefore needs a third equation, \(\sum M=0\). The main job is to find <b>support reactions</b>. Get the support types right in the FBD and the rest is three equations.</p>
+<div class="meta"><span class="chip">Almost certainly on the exam</span><span class="chip">First step of L9 and L10</span></div>
+
+<div class="sub" data-k="L08-s1">
+<h3>8.1–8.2 Equations of equilibrium (2D)</h3>
+<div class="box"><div class="t">Three equations, so at most three unknowns</div>
+\[\sum F_x=0,\qquad \sum F_y=0,\qquad \sum M_O=0\ \ (\text{about any point }O)\]</div>
+<p>More than 3 unknown reactions means the structure is <b>statically indeterminate</b>. Degree of redundancy = (number of reactions) − (number of equations). Such structures are left to EnMe II.</p>
+</div>
+
+<div class="sub" data-k="L08-s2">
+<h3>8.3–8.4 FBD and support reactions</h3>
+<table><tr><th>Support</th><th>Reactions on the body</th><th>Unknowns</th></tr>
+<tr><td>Roller, rocker, smooth surface</td><td>One force, <b>perpendicular</b> to the surface</td><td>1</td></tr>
+<tr><td>Cable, rope</td><td>One tension, <b>along</b> the cable, pulling away from the body</td><td>1</td></tr>
+<tr><td>Two-force link / bar (pinned at both ends, no load between)</td><td>One force along the bar</td><td>1</td></tr>
+<tr><td>Pin (hinge)</td><td>\(A_x,\ A_y\)</td><td>2</td></tr>
+<tr><td>Fixed support (clamped, built-in)</td><td>\(A_x,\ A_y,\ M_A\)</td><td>3</td></tr></table>
+<div class="warn"><div class="t">Common FBD errors</div><ul style="margin:0">
+<li>Giving a roller a horizontal reaction, or forgetting a fixed support's moment.</li>
+<li>Leaving a distributed load as it is. Replace it with its resultant (<a href="#L01">L1</a>) <i>for the external FBD</i>.</li>
+<li>Guessing a direction is fine: a negative answer simply means it acts the other way. Don't flip the sign halfway through.</li></ul></div>
+</div>
+
+<div class="sub" data-k="L08-s3">
+<h3>8.5 Solving process</h3>
+<div class="box"><div class="t">Recipe</div>
+<ol style="margin:0"><li>Outline the body and draw the known forces in their correct places (distributed → resultant).</li>
+<li>Replace each support with its reactions (\(A_x, A_y, M_A\)…).</li>
+<li><b>Start with \(\sum M\) about the point where two unknowns meet</b> (usually a pin). That equation contains only one unknown.</li>
+<li>Then \(\sum F_x\), \(\sum F_y\). If there are more than 3 unknowns, look for the extra condition in the text (springs, \(N=0\) at tipping, \(F=\mu N\)…).</li>
+<li>Check with a moment sum about another point.</li></ol></div>
+<div class="ex"><div class="t">Slide example 1: jib crane, pin at A, rod BC (3-4-5), 8 kN load</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Rod BC is a two-force member, so B acts along it with components \(\tfrac35B\) (vertical) and \(\tfrac45B\) (horizontal).</p>
+<p>\(\sum M_A=0:\ -8(3)+\tfrac35B(7)+\tfrac45B(0.4)=0\Rightarrow B=24/4.52=5.31\) kN</p>
+<p>\(\sum F_x:\ A_x=\tfrac45B=4.25\) kN; \(\ \sum F_y:\ A_y=8-\tfrac35B=4.81\) kN</p>
+<p class="ans">B = 5.31 kN, A_x = 4.25 kN, A_y = 4.81 kN</p></div></details></div>
+<div class="ex"><div class="t">Slide example 3: 1500 kg car parked on a 30° slope, springs \(k_A=58\) kN/m (front, ×2), \(k_B=65\) kN/m (rear, ×2)</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Tilt the axes along the slope. \(\sum F_x\): the friction at the rear wheels holds the car, \(F=W\sin30^\circ=7358\) N (3679 N per wheel).</p>
+<p>The moment equation and \(\sum F_y\) give \(N_A=6175\) N and \(N_B=6569\) N. Check: they add up to \(W\cos30^\circ=12\,744\) N ✓.</p>
+<p>Two springs per axle: \(x_A=6175/(2\cdot58\,000)=0.053\) m, \(x_B=6569/(2\cdot65\,000)=0.051\) m.</p>
+<p class="ans">front 53 mm, rear 51 mm; 3.68 kN friction per rear wheel</p></div></details></div>
+<div class="tip"><div class="t">Tipping problems</div>At the moment of tipping the body lifts off one support, so the reaction there is zero. Set that \(N=0\) as the extra condition and take moments about the support it pivots on (exercise 8, task 4: counterweight discs).</div>
+</div>
+
+<h2>Practice problems</h2>
+<div class="prob" data-k="L08-p1"><p class="q"><b>P1.</b> A 6 m simply supported beam (pin A at x = 0, roller B at x = 6 m) carries 10 kN down at x = 2 m and a uniform 3 kN/m over 3 m ≤ x ≤ 6 m. Find the reactions.</p>
+<figure><div class="plot" data-plot="l8beam"></div></figure>
+<details><summary>Show solution</summary><div class="sol">
+<p>UDL resultant: \(3(3)=9\) kN at x = 4.5 m.</p>
+<p>\(\sum M_A:\ 6B_y-10(2)-9(4.5)=0\Rightarrow B_y=60.5/6=10.08\) kN</p>
+<p>\(\sum F_y:\ A_y=19-10.08=8.92\) kN; \(\ \sum F_x:\ A_x=0\)</p>
+<p class="ans">A_y = 8.92 kN, B_y = 10.08 kN, A_x = 0</p></div></details></div>
+
+<div class="prob" data-k="L08-p2"><p class="q"><b>P2.</b> A 4 m cantilever is fixed at A. It carries a triangular load rising from 0 at A to 4 kN/m at the free end, plus 5 kN down at the free end. Find the reactions at A.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>Triangle: \(\tfrac12(4)(4)=8\) kN, located \(L/3\) from the tall end, i.e. 2.667 m from A.</p>
+<p>\(A_y=8+5=13\) kN. \(\ \sum M_A:\ M_A-8(2.667)-5(4)=0\Rightarrow M_A=41.3\) kNm (counterclockwise on the beam).</p>
+<p class="ans">A_x = 0, A_y = 13 kN, M_A = 41.3 kNm</p></div></details></div>
+
+<div class="prob" data-k="L08-p3"><p class="q"><b>P3.</b> Pin A and roller B are 5 m apart on a horizontal beam. A force of 8 kN acts at x = 3 m, pointing down and to the right at 60° below horizontal. Find the reactions.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(F_x=8\cos60^\circ=4\) kN (→), \(F_y=8\sin60^\circ=6.93\) kN (↓).</p>
+<p>\(\sum M_A:\ 5B_y-6.93(3)=0\Rightarrow B_y=4.16\) kN; \(\ A_y=6.93-4.16=2.77\) kN.</p>
+<p>\(\sum F_x:\ A_x+4=0\Rightarrow A_x=-4\) kN, i.e. 4 kN to the left. The roller can't take any horizontal force.</p>
+<p class="ans">A_x = 4 kN ←, A_y = 2.77 kN, B_y = 4.16 kN</p></div></details></div>
+</section>
+<script>
+PLOTS.l8beam=()=>{const it=[{seg:[[0,0],[6,0]],width:5,color:'#555'},
+ {poly:[[0,0],[-.25,-.45],[.25,-.45]],fill:'#888',fo:.6},{text:'A',at:[0,-.45],dy:16,anchor:'middle'},
+ {raw:(sx,sy)=>`<circle cx="${sx(6)}" cy="${sy(-.22)}" r="7" fill="none" stroke="#555" stroke-width="2"/>`},{text:'B',at:[6,-.45],dy:16,anchor:'middle'},
+ {seg:[[2,1.4],[2,0.08]],arrow:1,color:'#c0392b'},{text:'10 kN',at:[2,1.4],dy:-4,anchor:'middle',color:'#c0392b'},
+ {poly:[[3,0.08],[3,0.8],[6,0.8],[6,0.08]],fill:'#2457c5',fo:.15},{text:'3 kN/m',at:[4.5,0.8],dy:-6,anchor:'middle',color:'#2457c5'},
+ {text:'2 m',at:[1,-1],anchor:'middle',size:11},{text:'1 m',at:[2.5,-1],anchor:'middle',size:11},{text:'3 m',at:[4.5,-1],anchor:'middle',size:11}];
+ for(let x=3.3;x<6;x+=0.5)it.push({seg:[[x,0.8],[x,0.1]],arrow:1,color:'#2457c5',width:1.2});
+ return P.svg({w:460,h:180,x:[-.6,6.6],y:[-1.4,1.9],grid:false,axes:false,items:it})};
+</script>
+
+<section class="view" id="L09" data-nav="9 · Trusses" data-group="Statics II: structures">
+<h1>Lecture 9: Structural analysis of trusses</h1>
+<p class="lead">A truss is slender members pinned together at their ends, loaded only at the joints. Every member is therefore a two-force member: pure tension (T) or compression (C). Find the member forces with the method of joints (go joint by joint) or the method of sections (cut and use three equations).</p>
+<div class="meta"><span class="chip">Section B type</span><span class="chip">Joints = L2 particle equilibrium</span></div>
+
+<div class="sub" data-k="L09-s1">
+<h3>9.1–9.2 Simple trusses and the method of joints</h3>
+<div class="box"><div class="t">Method of joints</div>
+<ol style="margin:0"><li>Whole truss FBD: find the support reactions (or at least write their equations).</li>
+<li>Start at a joint with <b>at most 2 unknown</b> member forces and at least one known force.</li>
+<li>Draw every unknown member force as <b>tension</b> (arrow pointing away from the joint). Then a positive result means T and a negative result means C.</li>
+<li>\(\sum F_x=0,\ \sum F_y=0\) at the joint, then move on to the next joint.</li>
+<li>Report forces as positive numbers with (T) or (C): \(F_{AB}=1.47\) kN (C).</li></ol></div>
+<div class="tip"><div class="t">Angles from geometry</div>Get member angles from the dimensions: \(\theta=\tan^{-1}(\text{rise}/\text{run})\). Spot 3-4-5 triangles to skip the trig. In the slide truss, 6 and 8 give a 6-8-10 triangle, so 36.87° and 53.13°.</div>
+<div class="ex"><div class="t">Slide example 1 (results)</div>
+<p>Support reactions: \(A_y=1400\) N, \(A_x=1050\) N, \(B_y=-1400\) N, \(B_x=450\) N. Members: \(F_{AE}=1750\) N (C), \(F_{BC}=800\) N (T), \(F_{BE}=750\) N (T), \(F_{CD}=800\) N (T), \(F_{CE}=900\) N (C), \(F_{ED}=1000\) N (C). Note the trick: the whole-truss equations had 4 unknowns, so the lecturer started at joint A and came back for \(B_x\) later.</p></div>
+</div>
+
+<div class="sub" data-k="L09-s2">
+<h3>9.3 Zero-force members</h3>
+<div class="box"><div class="t">Two rules (only at joints with no external load and no support)</div>
+<ol style="margin:0"><li>A joint with only <b>two non-collinear members</b>: both are zero-force members.</li>
+<li>A joint with <b>three members, two of them collinear</b>: the third member is zero-force.</li></ol></div>
+<p>Spot them first. Crossing them out shrinks the problem a lot. They aren't useless: they stabilise the truss and carry load in other load cases.</p>
+</div>
+
+<div class="sub" data-k="L09-s3">
+<h3>9.4 Method of sections</h3>
+<div class="box"><div class="t">Method of sections</div>
+<ol style="margin:0"><li>Support reactions first.</li>
+<li>Cut through the members you want, <b>at most 3 unknown members</b>.</li>
+<li>Take one side as a rigid body: \(\sum F_x,\ \sum F_y,\ \sum M\).</li>
+<li>Pick moment points where two of the cut members intersect. Then one equation gives one force directly.</li></ol></div>
+<div class="ex"><div class="t">Slide example 2 (results)</div>
+<p>Reactions: \(F_y=57.5\) kN, \(A_y=32.5\) kN, \(A_x=70\) kN. Section through ED, EH, GH: moment about E gives \(F_{GH}=115/1.5=76.7\) kN (T), vertical equilibrium gives \(F_{EH}=17.5/\sin36.87^\circ=29.2\) kN (T), and horizontal equilibrium gives \(F_{ED}=-100\) kN, i.e. 100 kN (C).</p></div>
+</div>
+
+<h2>Practice problems</h2>
+<div class="prob" data-k="L09-p1"><p class="q"><b>P1.</b> A triangular truss: pin A at (0, 0), roller C at (4, 0), apex B at (2, 1.5) m, 12 kN downward at B. Find all member forces.</p>
+<figure><div class="plot" data-plot="l9tri"></div></figure>
+<details><summary>Show solution</summary><div class="sol">
+<p>By symmetry \(A_y=C_y=6\) kN, \(A_x=0\). Member AB: length 2.5 m, so \(\sin\theta=1.5/2.5=0.6\), \(\cos\theta=0.8\).</p>
+<p>Joint A: y: \(6+0.6F_{AB}=0\Rightarrow F_{AB}=-10\) kN. x: \(F_{AC}+0.8F_{AB}=0\Rightarrow F_{AC}=8\) kN.</p>
+<p>By symmetry \(F_{BC}=F_{AB}\).</p>
+<p class="ans">AB = BC = 10 kN (C), AC = 8 kN (T)</p></div></details></div>
+
+<div class="prob" data-k="L09-p2"><p class="q"><b>P2.</b> A truss has bottom nodes A(0,0), B(3,0), C(6,0), D(9,0) and top nodes E(1.5,2), F(4.5,2), G(7.5,2) m. Members: AB, BC, CD, EF, FG, AE, EB, BF, FC, CG, GD. Pin at A, roller at D, 30 kN down at both B and C. Use the method of sections to find EF, BF and BC.</p>
+<figure><div class="plot" data-plot="l9war"></div></figure>
+<details><summary>Show solution</summary><div class="sol">
+<p>Reactions by symmetry: \(A_y=D_y=30\) kN.</p>
+<p>Cut through EF, BF, BC and keep the left part (A, E, B).</p>
+<p>\(\sum M_F=0\) (F at (4.5, 2)): \(-30(4.5)+30(1.5)+F_{BC}(2)=0\Rightarrow F_{BC}=45\) kN. (The BC tension acts at y = 0, 2 m below F, pulling right, which is counterclockwise about F.)</p>
+<p>\(\sum F_y:\ 30-30+F_{BF}\sin\theta=0\Rightarrow F_{BF}=0\). The shear between the two loads is zero, so the diagonal carries nothing.</p>
+<p>\(\sum F_x:\ F_{EF}+F_{BC}+F_{BF}\cos\theta=0\Rightarrow F_{EF}=-45\) kN.</p>
+<p class="ans">EF = 45 kN (C), BF = 0, BC = 45 kN (T)</p></div></details></div>
+
+<div class="prob" data-k="L09-p3"><p class="q"><b>P3.</b> Which members are zero-force? A rectangular truss panel has corners P (support, bottom left), Q (bottom right, unloaded, no support), R (top right, loaded) and S (top left, unloaded, no support). Members: PQ, QR, RS, SP and diagonal PR.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>Joint Q: only two non-collinear members (PQ, QR) and no load, so both are zero. Joint S: only RS and SP, no load, so both are zero.</p>
+<p>So only the diagonal PR carries the load at R, plus whatever support holds the truss.</p>
+<p class="ans">PQ, QR, RS, SP are zero-force members</p></div></details></div>
+</section>
+<script>
+PLOTS.l9tri=()=>P.svg({w:360,h:200,x:[-.6,4.6],y:[-.7,2.3],grid:false,axes:false,items:[
+ {seg:[[0,0],[2,1.5]],width:2.4},{seg:[[2,1.5],[4,0]],width:2.4},{seg:[[0,0],[4,0]],width:2.4},
+ {pt:[0,0]},{pt:[4,0]},{pt:[2,1.5]},{text:'A',at:[0,0],dx:-14,dy:4},{text:'C',at:[4,0],dx:8,dy:4},{text:'B',at:[2,1.5],dx:6,dy:-6},
+ {seg:[[2,2.3],[2,1.6]],arrow:1,color:'#c0392b'},{text:'12 kN',at:[2,2.2],dx:8,color:'#c0392b'},
+ {text:'4 m',at:[2,0],dy:18,anchor:'middle',size:11},{text:'1.5 m',at:[2.05,.7],size:11}]});
+PLOTS.l9war=()=>{const N={A:[0,0],B:[3,0],C:[6,0],D:[9,0],E:[1.5,2],F:[4.5,2],G:[7.5,2]};
+ const M=['AB','BC','CD','EF','FG','AE','EB','BF','FC','CG','GD'];const it=M.map(m=>({seg:[N[m[0]],N[m[1]]],width:2.2}));
+ for(const k in N){it.push({pt:N[k]});it.push({text:k,at:N[k],dx:-4,dy:N[k][1]>0?-8:18})}
+ it.push({seg:[[3,-1.1],[3,-.1]],arrow:1,color:'#c0392b'},{seg:[[6,-1.1],[6,-.1]],arrow:1,color:'#c0392b'},{text:'30 kN',at:[3,-1.1],dx:6,color:'#c0392b',size:11},{text:'30 kN',at:[6,-1.1],dx:6,color:'#c0392b',size:11},
+ {seg:[[3.75,2.5],[3.75,-.5]],dash:1,color:'#2457c5'},{text:'cut',at:[3.75,2.5],dx:4,color:'#2457c5',size:11});
+ return P.svg({w:500,h:220,x:[-.7,9.7],y:[-1.4,2.8],grid:false,axes:false,items:it})};
+</script>
+
+<section class="view" id="L10" data-nav="10 · Internal loadings, V &amp; M" data-group="Statics II: structures">
+<h1>Lecture 10: Internal loadings</h1>
+<p class="lead">Cut a beam anywhere and the cut face carries a normal force \(N\), a shear force \(V\) and a bending moment \(M\), which hold each part in equilibrium. The exam asks for either the loads <b>at one point</b> (one cut, three equations) or the whole <b>shear and moment diagrams</b> with their maximum values (for dimensioning).</p>
+<div class="meta"><span class="chip">Section B type</span><span class="chip">Reactions from L8 first</span></div>
+
+<div class="sub" data-k="L10-s1">
+<h3>10.1–10.2 Method of sections and sign convention</h3>
+<div class="box"><div class="t">Positive internal loads (when you keep the LEFT part of the cut)</div>
+<ul style="margin:0"><li>\(N\): pulling away from the cut (tension) is positive.</li>
+<li>\(V\): acts <b>downward</b> on the left part's cut face.</li>
+<li>\(M\): acts <b>counterclockwise</b> on the left part's cut face. That's the "smiley" (sagging) bending.</li></ul>
+<p style="margin:4px 0 0">On the right part, all three point the opposite way.</p></div>
+<div class="box"><div class="t">Loads at one point C</div>
+<ol style="margin:0"><li>Support reactions (whole beam).</li>
+<li>Cut at C. Keep the simpler side and draw \(N, V, M\) as positive.</li>
+<li>\(\sum F_x\to N\), \(\sum F_y\to V\), \(\sum M_C\to M\). Distributed loads: take only the part on <i>your</i> side and replace it with its own resultant.</li></ol></div>
+<div class="ex"><div class="t">Slide example: loads just left of B</div>
+<p>Reactions: \(B_y=1\) kN, \(A_y=5\) kN (from \(\sum M\) and \(\sum F_y\)). Left part, cut 3 m from A: \(N=0\), \(5-V=0\Rightarrow V=5\) kN, \(M-5(3)=0\Rightarrow M=15\) kNm.</p></div>
+</div>
+
+<div class="sub" data-k="L10-s2">
+<h3>10.3 Shear and moment equations V(x), M(x)</h3>
+<p>Choose \(x\) from the left end and make a new cut after <b>every discontinuity</b>: point loads, point moments, start or end of a distributed load, supports. Each segment gives its own \(V(x)\) and \(M(x)\).</p>
+<div class="ex"><div class="t">Slide example: 10 m beam, 80 kNm couple at A, 15 kN down at B (x = 5 m), 5 kN/m over B–C</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Reactions: \(\sum M_A:\ 10C_y=80+15(5)+25(7.5)\Rightarrow C_y=34.25\) kN, \(A_y=40-34.25=5.75\) kN.</p>
+<p>\(0\le x\lt5\): \(V=5.75\) kN, \(M=5.75x+80\) kNm.</p>
+<p>\(5\lt x\le10\): \(V=5.75-15-5(x-5)=15.75-5x\), \(\ M=-2.5x^2+15.75x+92.5\).</p>
+<p>Values: \(M(0^+)=80\), \(M(5)=108.75\) (max), \(V(5^+)=-9.25\), \(V(10)=-34.25\), \(M(10)=0\) ✓.</p>
+<p class="ans">M_max = 108.75 kNm at x = 5 m</p></div></details></div>
+</div>
+
+<div class="sub" data-k="L10-s3">
+<h3>10.4–10.5 Relations and the graphical method</h3>
+<div class="box"><div class="t">Relations (on the sheet)</div>
+\[\frac{dV}{dx}=-w(x),\qquad \frac{dM}{dx}=V(x)\quad\Rightarrow\quad \Delta M=\text{area under the }V\text{ diagram}\]</div>
+<table><tr><th>Load on the segment</th><th>V diagram</th><th>M diagram</th></tr>
+<tr><td>None</td><td>constant</td><td>straight line</td></tr>
+<tr><td>Uniform \(w\)</td><td>straight line, slope \(-w\)</td><td>parabola</td></tr>
+<tr><td>Triangular</td><td>parabola</td><td>cubic</td></tr>
+<tr><td>Point force \(F\)</td><td><b>jump</b> by \(F\) in the force's direction</td><td>kink</td></tr>
+<tr><td>Point couple \(M_0\)</td><td>no change</td><td><b>jump</b> (clockwise couple → jump up)</td></tr></table>
+<div class="box"><div class="t">Graphical recipe</div>
+<ol style="margin:0"><li>Reactions.</li><li>V diagram from left to right: start at 0, jump with each point force, slope \(-w\) under distributed loads. It must end at 0.</li>
+<li>Compute the areas of the V segments (areas below the axis are negative).</li>
+<li>M diagram: start at 0 (or at a fixed-end moment), add each area, add jumps at point couples. It must end at 0 at a free or pinned end.</li>
+<li><b>\(M_{max}\) is where \(V=0\)</b> (or at a jump in V).</li></ol></div>
+<figure><div class="plot" data-plot="l10vm"></div><figcaption>Simply supported 8 m beam, 20 kN at x = 3 m (practice P2). V jumps at the load; M peaks there, where V changes sign.</figcaption></figure>
+</div>
+
+<h2>Practice problems</h2>
+<div class="prob" data-k="L10-p1"><p class="q"><b>P1.</b> A 6 m simply supported beam carries a uniform load of 4 kN/m over its whole length. Give V(x) and M(x), the maximum shear and the maximum moment.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>Reactions are \(12\) kN each. \(V(x)=12-4x\), \(M(x)=12x-2x^2\).</p>
+<p>\(V=0\) at \(x=3\) m: \(M_{max}=36-18=18\) kNm (\(=wL^2/8\)). \(|V|_{max}=12\) kN at the supports.</p>
+<p class="ans">V_max = ±12 kN, M_max = 18 kNm at midspan</p></div></details></div>
+
+<div class="prob" data-k="L10-p2"><p class="q"><b>P2.</b> An 8 m simply supported beam (A at x = 0, B at x = 8 m) carries 20 kN down at x = 3 m. Sketch V and M and give the extreme values.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(\sum M_A:\ 8B_y=20(3)\Rightarrow B_y=7.5\) kN, \(A_y=12.5\) kN.</p>
+<p>V: +12.5 kN for \(0\lt x\lt3\), then −7.5 kN for \(3\lt x\lt8\).</p>
+<p>M: area \(12.5(3)=37.5\) kNm at x = 3, then it falls linearly to 0 at B (area \(-7.5\cdot5=-37.5\) ✓).</p>
+<p class="ans">V: +12.5 / −7.5 kN; M_max = 37.5 kNm at x = 3 m</p></div></details></div>
+
+<div class="prob" data-k="L10-p3"><p class="q"><b>P3.</b> A 3 m cantilever, fixed at the left end A, carries 2 kN/m over its full length and 5 kN at the free tip. Find V and M at the wall.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>Use the <b>right</b> part from the wall to the tip, so no reactions are needed. Loads: 6 kN at 1.5 m and 5 kN at 3 m from the wall.</p>
+<p>\(V=6+5=11\) kN (positive with the left-part convention). \(\ M=-(6\cdot1.5+5\cdot3)=-24\) kNm (hogging).</p>
+<p class="ans">V = 11 kN, M = −24 kNm at the wall</p></div></details></div>
+
+<div class="prob" data-k="L10-p4"><p class="q"><b>P4.</b> For the beam in P1, find the internal loads at x = 2 m.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>Left part: reaction 12 kN up, load \(4(2)=8\) kN at 1 m. \(\ V=12-8=4\) kN, \(\ M=12(2)-8(1)=16\) kNm, \(N=0\).</p>
+<p class="ans">N = 0, V = 4 kN, M = 16 kNm</p></div></details></div>
+</section>
+<script>
+PLOTS.l10vm=()=>'<div class="row">'+P.svg({w:300,h:200,x:[-.3,8.5],y:[-10,15],step:5,labels:['x','V'],ticks:{x:[3,8],y:[-7.5,12.5]},items:[
+ {seg:[[0,0],[0,12.5]],color:'#2457c5'},{seg:[[0,12.5],[3,12.5]],color:'#2457c5'},{seg:[[3,12.5],[3,-7.5]],color:'#2457c5'},{seg:[[3,-7.5],[8,-7.5]],color:'#2457c5'},{seg:[[8,-7.5],[8,0]],color:'#2457c5'},
+ {poly:[[0,0],[0,12.5],[3,12.5],[3,0]],fill:'#2457c5',fo:.15},{poly:[[3,0],[3,-7.5],[8,-7.5],[8,0]],fill:'#c0392b',fo:.12},
+ {text:'+37.5',at:[1.5,6],anchor:'middle',size:11},{text:'−37.5',at:[5.5,-4],anchor:'middle',size:11}]})+
+ P.svg({w:300,h:200,x:[-.3,8.5],y:[-5,45],step:10,labels:['x','M'],ticks:{x:[3,8],y:[37.5]},items:[
+ {seg:[[0,0],[3,37.5]],color:'#1d7a3e'},{seg:[[3,37.5],[8,0]],color:'#1d7a3e'},{pt:[3,37.5],color:'#1d7a3e'},{text:'37.5 kNm',at:[3,37.5],dx:8,size:11}]})+'</div>';
+</script>
+
+<section class="view" id="L11" data-nav="11 · Kinematics of a rigid body" data-group="Rigid-body dynamics">
+<h1>Lecture 11: Kinematics of a rigid body</h1>
+<p class="lead">A rigid body in a plane can translate, rotate about a fixed axis, or do both: general plane motion (GPM). For GPM you link two points of the same body with the <b>relative-motion equation</b>: the velocity of B equals the velocity of A plus B's circular motion about A.</p>
+<div class="meta"><span class="chip">Linkages, wheels, sliders</span><span class="chip">Needed for L12–L14</span></div>
+
+<div class="sub" data-k="L11-s1">
+<h3>11.1–11.2 Types of motion; translation</h3>
+<p><b>Translation</b> (rectilinear or curvilinear): no rotation, so every point has the same velocity and acceleration: \(\mathbf v_B=\mathbf v_A,\ \mathbf a_B=\mathbf a_A\). A curvilinear-translation example: a beam hanging on two parallel rods. Each point moves on a circle, but the beam stays level.</p>
+</div>
+
+<div class="sub" data-k="L11-s2">
+<h3>11.3 Rotation about a fixed axis</h3>
+<div class="box"><div class="t">Angular motion (same structure as L3)</div>
+\[\omega=\frac{d\theta}{dt},\quad \alpha=\frac{d\omega}{dt},\quad \alpha\,d\theta=\omega\,d\omega\]
+\[\alpha\text{ constant: }\ \omega=\omega_0+\alpha_ct,\quad \theta=\theta_0+\omega_0t+\tfrac12\alpha_ct^2,\quad \omega^2=\omega_0^2+2\alpha_c(\theta-\theta_0)\]
+<p style="margin:4px 0 0">Point P at radius r: \(v=\omega r,\ a_t=\alpha r,\ a_n=\omega^2r,\ a=\sqrt{a_t^2+a_n^2}\).</p></div>
+<div class="warn"><div class="t">Units</div>θ in <b>radians</b>: 1 rev = 2π rad. rpm → rad/s: multiply by 2π/60.</div>
+<div class="tip"><div class="t">Gears, belts and pulleys</div>Touching gear rims, or a belt without slip, share the same contact-point speed: \(\omega_Ar_A=\omega_Br_B\) (and the same \(a_t\)). A cord unwinding from a drum of radius r: \(v_{block}=\omega r\), \(a_{block}=\alpha r\).</div>
+</div>
+
+<div class="sub" data-k="L11-s3">
+<h3>11.4 General plane motion: velocity</h3>
+<div class="box"><div class="t">Relative velocity</div>
+\[\mathbf v_B=\mathbf v_A+\mathbf v_{B/A},\qquad v_{B/A}=\omega\,r_{B/A},\ \text{perpendicular to }\mathbf r_{B/A}\]
+\[\text{Components: }\ v_{B/A,x}=-\omega\,r_{B/A,y},\qquad v_{B/A,y}=\omega\,r_{B/A,x}\quad(\omega\text{ counterclockwise}+)\]</div>
+<p>One vector equation gives two scalar equations (x and y), so you can solve two unknowns (typically ω of the link and the speed of a slider).</p>
+<div class="box"><div class="t">Recipe for a linkage</div>
+<ol style="margin:0"><li>Crank (rotates about a fixed pin): \(v_B=\omega_{AB}\,r_{AB}\), perpendicular to AB.</li>
+<li>Connecting rod BC (GPM): write \(\mathbf v_C=\mathbf v_B+\omega_{BC}\times\mathbf r_{C/B}\) in x and y, using \(\mathbf r_{C/B}=(x_C-x_B,\ y_C-y_B)\) with signs.</li>
+<li>Constraint on C: a slider moves only along its guide; a point on a wheel moves perpendicular to the wheel's radius.</li></ol></div>
+<p><b>Rolling without slipping</b>: the contact point has zero velocity, \(v_G=\omega r\) and \(a_G=\alpha r\). The top of the wheel moves at \(2v_G\).</p>
+<div class="ex"><div class="t">Slide example 1: AB (0.2 m) rotates at 30 rad/s clockwise; find ω of BC (0.2 m) and of the wheel</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(v_B=0.2(30)=6\) m/s. In BC's relative-velocity equation, the x-component gives the wheel-point speed \(v_C=6\cos30^\circ=5.196\) m/s, and the y-component gives \(0=-6\sin30^\circ+0.2\,\omega_{BC}\Rightarrow\omega_{BC}=15\) rad/s.</p>
+<p>Wheel (radius 0.1 m, fixed axis): \(\omega_D=5.196/0.1=52\) rad/s.</p>
+<p class="ans">ω_BC = 15 rad/s, ω_wheel = 52 rad/s</p></div></details></div>
+</div>
+
+<div class="sub" data-k="L11-s4">
+<h3>11.5 General plane motion: acceleration</h3>
+<div class="box"><div class="t">Relative acceleration</div>
+\[\mathbf a_B=\mathbf a_A+(\mathbf a_{B/A})_t+(\mathbf a_{B/A})_n,\qquad (a_{B/A})_t=\alpha\,r_{B/A}\ (\perp),\quad (a_{B/A})_n=\omega^2r_{B/A}\ (\text{from B toward A})\]</div>
+<p>Always do the <b>velocity analysis first</b>: you need ω of every link for the \(\omega^2r\) terms. Then the x and y equations give two unknowns, e.g. \(\alpha_{BC}\) and \(a_C\).</p>
+<div class="warn"><div class="t">Common mistakes</div>Pointing the normal part the wrong way (it points from B <i>toward</i> A), forgetting \(\mathbf a_A\) of a crank pin has both \(\alpha r\) and \(\omega^2r\) parts, and using a negative result's direction wrongly (a negative α just means clockwise).</div>
+</div>
+
+<h2>Practice problems</h2>
+<div class="prob" data-k="L11-p1"><p class="q"><b>P1.</b> A disk spins at ω₀ = 10 rad/s with constant α = 2 rad/s². After 5 more revolutions, find ω and, for a point at r = 0.3 m, v, a_t and a_n.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(\theta=5(2\pi)=31.42\) rad. \(\ \omega^2=100+2(2)(31.42)=225.7\Rightarrow\omega=15.02\) rad/s.</p>
+<p>\(v=15.02(0.3)=4.51\) m/s, \(a_t=2(0.3)=0.6\ \mathrm{m/s^2}\), \(a_n=15.02^2(0.3)=67.7\ \mathrm{m/s^2}\).</p>
+<p class="ans">ω = 15.0 rad/s; v = 4.51 m/s, a_t = 0.6 m/s², a_n = 67.7 m/s²</p></div></details></div>
+
+<div class="prob" data-k="L11-p2"><p class="q"><b>P2.</b> A wheel of radius 0.4 m rolls without slipping, with its centre moving at 6 m/s to the right. Find ω, the speed of the top point, and the speed of the point level with the centre on the front of the wheel.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(\omega=v_G/r=15\) rad/s (clockwise). Top: \(v=v_G+\omega r=12\) m/s.</p>
+<p>Front point: \(v_G=6\) → plus \(\omega r=6\) downward, so \(v=\sqrt{6^2+6^2}=8.49\) m/s at 45° below horizontal.</p>
+<p class="ans">ω = 15 rad/s; top 12 m/s; front 8.49 m/s</p></div></details></div>
+
+<div class="prob" data-k="L11-p3"><p class="q"><b>P3.</b> A 2 m ladder AB slides with end A on the floor moving right at 3 m/s and end B on the wall. When the ladder makes 60° with the floor, find its ω and the velocity of B.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>Put the wall at x = 0: B = (0, 1.732), A = (1, 0). \(\mathbf r_{B/A}=(-1,\ 1.732)\).</p>
+<p>x: \(v_{Bx}=0=3-\omega(1.732)\Rightarrow\omega=1.732\) rad/s (counterclockwise).</p>
+<p>y: \(v_{By}=0+\omega(-1)=-1.732\) m/s (downward).</p>
+<p class="ans">ω = 1.73 rad/s; v_B = 1.73 m/s down</p></div></details></div>
+
+<div class="prob" data-k="L11-p4"><p class="q"><b>P4.</b> Slider-crank: crank AB = 0.1 m turns at 50 rad/s counterclockwise, and rod BC = 0.3 m drives slider C along the x-axis through A. At the instant AB is vertical (B straight above A), find ω_BC and v_C.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>B = (0, 0.1), C = (0.283, 0). \(\mathbf v_B=\omega\times\mathbf r_B=(-50\cdot0.1,\ 0)=(-5,\ 0)\) m/s.</p>
+<p>\(\mathbf r_{C/B}=(0.283,\ -0.1)\). y: \(0=0+\omega_{BC}(0.283)\Rightarrow\omega_{BC}=0\). x: \(v_C=-5-\omega_{BC}(-0.1)=-5\) m/s.</p>
+<p>At this instant the rod is in momentary translation.</p>
+<p class="ans">ω_BC = 0, v_C = 5 m/s to the left</p></div></details></div>
+</section>
+
+<section class="view" id="L12" data-nav="12 · Rigid body: force &amp; acceleration" data-group="Rigid-body dynamics">
+<h1>Lecture 12: Kinetics of a rigid body, part 1 (force and acceleration)</h1>
+<p class="lead">For a rigid body Newton's law comes as three equations: two for the mass centre (\(\sum F=ma_G\)) and one for rotation (\(\sum M_G=I_G\alpha\)). The mass moment of inertia \(I\) plays the role of mass for rotation. Identify the motion type first. It decides which terms vanish.</p>
+<div class="meta"><span class="chip">Section B type</span><span class="chip">Kinematics from L11</span></div>
+
+<div class="sub" data-k="L12-s1">
+<h3>12.1 Mass moment of inertia</h3>
+<p>\(I=\int r^2\,dm\) [kg·m²]. Table (on the sheet):</p>
+<table><tr><th>Body</th><th>I</th></tr>
+<tr><td>Particle at distance r</td><td>\(mr^2\)</td></tr>
+<tr><td>Disk / cylinder about its centre</td><td>\(\tfrac12mr^2\)</td></tr>
+<tr><td>Slender rod about its midpoint</td><td>\(\tfrac{1}{12}ml^2\)</td></tr>
+<tr><td>Slender rod about its end</td><td>\(\tfrac13ml^2\)</td></tr>
+<tr><td>Solid sphere / hollow sphere</td><td>\(\tfrac25mr^2\) / \(\tfrac23mr^2\)</td></tr>
+<tr><td>Radius of gyration k</td><td>\(mk^2\)</td></tr></table>
+<p><b>Parallel axis theorem</b>: \(I_O=I_G+md^2\) (d = distance from G to O). Check: rod about its end, \(\tfrac1{12}ml^2+m(l/2)^2=\tfrac13ml^2\) ✓. For a composite body (e.g. a rod plus balls), add the parts, each shifted to the same axis.</p>
+</div>
+
+<div class="sub" data-k="L12-s2">
+<h3>12.2–12.4 Equations of motion by motion type</h3>
+<table><tr><th>Motion</th><th>Equations</th></tr>
+<tr><td>Translation (rectilinear)</td><td>\(\sum F_x=m(a_G)_x,\ \sum F_y=m(a_G)_y,\ \sum M_G=0\)</td></tr>
+<tr><td>Translation (curvilinear)</td><td>\(\sum F_n=m\omega^2\rho,\ \sum F_t=m\alpha\rho,\ \sum M_G=0\) (ω, α of the supporting links)</td></tr>
+<tr><td>Rotation about fixed O</td><td>\(\sum F_n=m\omega^2r_G,\ \sum F_t=m\alpha r_G,\ \sum M_G=I_G\alpha\) or \(\sum M_O=I_O\alpha\)</td></tr>
+<tr><td>General plane motion</td><td>\(\sum F_x=m(a_G)_x,\ \sum F_y=m(a_G)_y,\ \sum M_G=I_G\alpha\)</td></tr></table>
+<div class="tip"><div class="t">Moments about a smarter point</div>
+\(\sum M_P=\sum(\mathcal M_k)_P\): the moment of the forces about any point P equals the moment of the kinetic diagram (\(I_G\alpha\) plus the moments of \(m(a_G)_x\) and \(m(a_G)_y\)). For fixed-axis rotation this becomes \(\sum M_O=I_O\alpha\), and the unknown pin reactions drop out.</div>
+<div class="box"><div class="t">Rolling: slip or no slip?</div>
+<ol style="margin:0"><li><b>Assume no slip</b>: extra equation \(a_G=\alpha r\). Solve for \(F\) and \(N\).</li>
+<li><b>Check</b>: if \(F\le\mu_sN\), it holds. If \(F\gt\mu_sN\), it slips.</li>
+<li>If it slips: redo with \(F=\mu_kN\) as the extra equation (and \(a_G\ne\alpha r\)).</li></ol></div>
+<div class="warn"><div class="t">Tipping vs slipping (wheelie, bottle on conveyor)</div>Tipping is when the normal force at one edge or wheel becomes zero. Take moments about G (or about the other contact point) with \(N=0\) there. Compute both limits; the smaller acceleration happens first.</div>
+</div>
+
+<div class="sub" data-k="L12-s3">
+<h3>12.6 Slide examples</h3>
+<div class="ex"><div class="t">Example 5: pole (100 kg, \(I_G=75\)), 400 N push, \(\mu_s=0.3\), \(\mu_k=0.25\)</div>
+<p>The no-slip solution needs a friction force of about 300 N, but \(\mu_sN=0.3(981)=294\) N &lt; 300 N, so <b>slipping occurs</b>. The lecturer reworked it with \(F_A=0.25N_A\) as the fourth equation. This is the standard check procedure.</p></div>
+<div class="ex"><div class="t">Example 1: rear-wheel-drive car, rear wheels always slipping (\(\mu_k=0.25\))</div>
+<p>Rectilinear translation: \(\sum M_G=0\) gives the split between front and rear normal forces, \(\sum F_x=ma\) with \(F=0.25N_B\) gives \(a\). The front wheels roll freely, so there's no friction on them.</p></div>
+</div>
+
+<h2>Practice problems</h2>
+<div class="prob" data-k="L12-p1"><p class="q"><b>P1.</b> A 5 kg block hangs from a cord wrapped around a 10 kg uniform disk pulley (r = 0.2 m) on a frictionless axle. Find the block's acceleration, the disk's α and the cord tension.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>Disk: \(Tr=I\alpha=\tfrac12(10)(0.2^2)\alpha=0.2\alpha\). Block: \(49.05-T=5a\). Kinematics: \(a=0.2\alpha\).</p>
+<p>From the disk: \(0.2T=0.2\alpha\Rightarrow T=\alpha=a/0.2=5a\). Then \(49.05=10a\Rightarrow a=4.905\ \mathrm{m/s^2}\).</p>
+<p class="ans">a = 4.91 m/s², α = 24.5 rad/s², T = 24.5 N</p></div></details></div>
+
+<div class="prob" data-k="L12-p2"><p class="q"><b>P2.</b> A 6 kg, 1.2 m uniform rod is pinned at one end and released from rest in the horizontal position. Find α and the vertical pin reaction at that instant.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(\sum M_O=I_O\alpha:\ mg\frac L2=\frac13mL^2\alpha\Rightarrow\alpha=\frac{3g}{2L}=12.26\) rad/s².</p>
+<p>\(\omega=0\), so \(a_n=0\). \(a_G=\alpha L/2=7.36\ \mathrm{m/s^2}\) downward. \(\ mg-O_y=ma_G\Rightarrow O_y=6(9.81-7.36)=14.7\) N (\(=mg/4\)).</p>
+<p class="ans">α = 12.3 rad/s², O_y = 14.7 N</p></div></details></div>
+
+<div class="prob" data-k="L12-p3"><p class="q"><b>P3.</b> A uniform crate (0.6 m wide, 1.2 m tall, G at its centre) stands on a truck bed with \(\mu_s=0.4\). What is the largest acceleration the truck can have without the crate slipping or tipping?</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>Slip: \(\mu_smg=ma\Rightarrow a=0.4g=3.92\ \mathrm{m/s^2}\).</p>
+<p>Tip (all of N at the rear edge): \(\sum M_G=0:\ N(0.3)=F(0.6)\Rightarrow F=N/2\Rightarrow a=g/2=4.91\ \mathrm{m/s^2}\).</p>
+<p>The smaller limit wins: it slips first.</p>
+<p class="ans">a_max = 3.92 m/s² (slipping governs)</p></div></details></div>
+
+<div class="prob" data-k="L12-p4"><p class="q"><b>P4.</b> A solid cylinder rolls down a 30° slope. (a) Find \(a_G\) assuming no slip and the minimum μ_s required. (b) If μ_s = μ_k = 0.1, find \(a_G\).</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>(a) \(mg\sin30^\circ-F=ma\), \(Fr=\tfrac12mr^2\alpha\), \(a=\alpha r\Rightarrow F=\tfrac12ma\Rightarrow a=\tfrac23g\sin30^\circ=3.27\ \mathrm{m/s^2}\).</p>
+<p>\(F=\tfrac13mg\sin30^\circ\le\mu_smg\cos30^\circ\Rightarrow\mu_s\ge\tfrac13\tan30^\circ=0.192\).</p>
+<p>(b) 0.1 &lt; 0.192, so it slips: \(F=0.1mg\cos30^\circ\), \(a=g(\sin30^\circ-0.1\cos30^\circ)=4.06\ \mathrm{m/s^2}\) (and α = 2F/(mr), unrelated to a).</p>
+<p class="ans">(a) 3.27 m/s², μ ≥ 0.192; (b) 4.06 m/s²</p></div></details></div>
+</section>
+
+<section class="view" id="L13" data-nav="13 · Rigid body: work &amp; energy" data-group="Rigid-body dynamics">
+<h1>Lecture 13: Kinetics of a rigid body, part 2 (work and energy)</h1>
+<p class="lead">It's the same principle as in <a href="#L05">L5</a>, but a rigid body also stores kinetic energy in its rotation, and couple moments do work through an angle. This is the quickest way to get ω or v after a given rotation or distance.</p>
+<div class="meta"><span class="chip">Section B type</span></div>
+
+<div class="sub" data-k="L13-s1">
+<h3>13.1 Kinetic energy</h3>
+<div class="box"><div class="t">Kinetic energy</div>
+\[\text{translation: }T=\tfrac12mv_G^2\qquad\text{fixed-axis rotation: }T=\tfrac12I_O\omega^2\qquad\text{GPM: }T=\tfrac12mv_G^2+\tfrac12I_G\omega^2\]</div>
+<p>The GPM form always works (the lecturer recommends it). \(\tfrac12I_O\omega^2\) is quicker for a rod pinned at its end, or when \(k_O\) is given. Link \(v_G\) and \(\omega\) with kinematics, e.g. rolling: \(v_G=\omega r\).</p>
+</div>
+
+<div class="sub" data-k="L13-s2">
+<h3>13.2–13.3 Work and the principle</h3>
+<div class="box"><div class="t">Work</div>
+\[U_F=\int F\,ds\ (=Fs),\qquad U_M=\int M\,d\theta\ (=M\theta\text{ if constant}),\qquad U_W=-W\Delta y_G,\qquad U_s=-\left(\tfrac12ks_2^2-\tfrac12ks_1^2\right)\]
+\[T_1+\sum U_{1-2}=T_2\]</div>
+<p>Positive if the force or moment acts in the direction of the displacement or rotation. Internal forces do no work. In rolling <i>without</i> slipping, friction and the normal force at the contact point do no work (the contact point doesn't move).</p>
+<div class="ex"><div class="t">Slide example 1: 10 kg bar (3 m), M = 50 Nm, P = 80 N always perpendicular, spring k = 30 N/m, rotates from 0° to 90°</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(U_W=98.1(1.5)=147.2\) J (G drops 1.5 m). \(\ U_M=50(\pi/2)=78.5\) J. \(\ U_P=80\cdot\frac{\pi}{2}(3)=377.0\) J (arc length at the end).</p>
+<p>\(U_s=-\left(\tfrac12(30)(2.25^2)-\tfrac12(30)(0.25^2)\right)=-75\) J</p>
+<p class="ans">ΣU = 528 J</p></div></details></div>
+<div class="ex"><div class="t">Slide example 2: 20 kg wheel, \(k_G=0.18\) m, r = 0.24 m, M = 22 Nm, spring 160 N/m attached at the top. G moves 0.15 m from rest.</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(I_G=20(0.18^2)=0.648\), \(T_2=\tfrac12(20)(0.24\omega)^2+\tfrac12(0.648)\omega^2=0.9\omega^2\).</p>
+<p>\(\theta=0.15/0.24=0.625\) rad, \(U_M=22(0.625)=13.75\) J. The top point moves \(2(0.15)=0.3\) m, so \(U_s=-\tfrac12(160)(0.3^2)=-7.2\) J.</p>
+<p>\(0+13.75-7.2=0.9\omega^2\)</p>
+<p class="ans">ω = 2.70 rad/s</p></div></details></div>
+</div>
+
+<div class="sub" data-k="L13-s3">
+<h3>13.4 Conservation of energy</h3>
+<p>If only weight and springs do work: \(T_1+V_1=T_2+V_2\), with \(V_g=Wy_G\) (height of the <b>mass centre</b> from the datum) and \(V_e=\tfrac12ks^2\).</p>
+<div class="ex"><div class="t">Slide example 3: 10 kg disk + 5 kg rod AB (0.6 m), released at θ = 60°, find ω_AB at θ = 0°</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Datum at A: \(V_1=49.05(0.3\sin60^\circ)=12.74\) J, \(V_2=0\).</p>
+<p>At θ = 0° the disk is momentarily stopped by the rod, so only the rod has energy: \(T_2=\tfrac12\left(\tfrac13(5)(0.6^2)\right)\omega^2=0.3\omega^2\).</p>
+<p>\(12.74=0.3\omega^2\)</p>
+<p class="ans">ω = 6.52 rad/s</p></div></details></div>
+</div>
+
+<h2>Practice problems</h2>
+<div class="prob" data-k="L13-p1"><p class="q"><b>P1.</b> A uniform rod (1.2 m) pinned at one end is released from rest horizontal. Find ω when it hangs vertically.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>G drops \(L/2\): \(mg\frac L2=\frac12\left(\frac13mL^2\right)\omega^2\Rightarrow\omega=\sqrt{3g/L}=\sqrt{24.5}\)</p>
+<p class="ans">ω = 4.95 rad/s</p></div></details></div>
+
+<div class="prob" data-k="L13-p2"><p class="q"><b>P2.</b> A uniform disk rolls without slipping from rest down a slope, dropping 2 m in height. Find \(v_G\) at the bottom.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(mgh=\tfrac12mv^2+\tfrac12\left(\tfrac12mr^2\right)(v/r)^2=\tfrac34mv^2\Rightarrow v=\sqrt{4gh/3}\)</p>
+<p class="ans">v = 5.11 m/s (a sliding block would reach 6.26 m/s)</p></div></details></div>
+
+<div class="prob" data-k="L13-p3"><p class="q"><b>P3.</b> A flywheel (I = 2 kg·m²) starts from rest and is driven by a constant 10 Nm torque through 5 revolutions. Final ω?</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(U=M\theta=10(10\pi)=314.2\) J \(=\tfrac12(2)\omega^2\)</p>
+<p class="ans">ω = 17.7 rad/s</p></div></details></div>
+</section>
+
+<section class="view" id="L14" data-nav="14 · Rigid body: impulse &amp; momentum" data-group="Rigid-body dynamics">
+<h1>Lecture 14: Kinetics of a rigid body, part 3 (impulse and momentum)</h1>
+<p class="lead">This extends <a href="#L06">L6</a> to rotating bodies. A rigid body has linear momentum \(L=mv_G\) and angular momentum \(H_G=I_G\omega\). Use impulse–momentum when time is involved. Use <b>conservation of angular momentum</b> for impacts (a bullet into a rod, a ball hitting a bar) and for bodies that change shape (a skater, a satellite).</p>
+<div class="meta"><span class="chip">Section B type</span></div>
+
+<div class="sub" data-k="L14-s1">
+<h3>14.1 Linear and angular momentum</h3>
+<div class="box"><div class="t">Momentum</div>
+\[L=mv_G,\qquad H_G=I_G\omega,\qquad H_O=I_G\omega+d\,(mv_G)\ \ (\text{GPM, about any point }O)\]
+\[\text{Fixed axis O: }\ H_O=I_O\omega,\quad I_O=I_G+mr_G^2\]</div>
+<p>Units differ (kg·m/s vs kg·m²/s), so you can't add L and H. They go in separate equations, unless you take moments about O, where \(d\,mv_G\) adds properly.</p>
+</div>
+
+<div class="sub" data-k="L14-s2">
+<h3>14.2 Principle of impulse and momentum</h3>
+<div class="box"><div class="t">Three equations</div>
+\[m(v_{Gx})_1+\sum\int F_x\,dt=m(v_{Gx})_2,\qquad m(v_{Gy})_1+\sum\int F_y\,dt=m(v_{Gy})_2\]
+\[I_G\omega_1+\sum\int M_G\,dt=I_G\omega_2\qquad(\text{or with }I_O,\ M_O\text{ for a fixed axis: the subscripts must match})\]</div>
+<p>Forces that vary with time must be integrated. Forces through the axis have no moment. Link v and ω with kinematics (\(v=\omega r\)).</p>
+<div class="ex"><div class="t">Slide example: 6 kg block on a cord around a 20 kg disk (\(I_A=0.40\), r = 0.2 m), initially 2 m/s down. Speed after 3 s?</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Disk: \(0.4(10)+\int T\,dt\,(0.2)=0.4\,\omega_2\) with \(\omega=v/0.2=5v\): \(\ 4+0.2\int T\,dt=2v_2\).</p>
+<p>Block (up +): \(-6(2)+\int T\,dt-58.86(3)=-6v_2\Rightarrow\int T\,dt=188.58-6v_2\).</p>
+<p>Substitute: \(4+0.2(188.58-6v_2)=2v_2\Rightarrow 41.72=3.2v_2\).</p>
+<p class="ans">v₂ = 13.0 m/s (downward)</p></div></details></div>
+</div>
+
+<div class="sub" data-k="L14-s3">
+<h3>14.3 Conservation of momentum</h3>
+<p>If the net angular impulse about an axis is zero: \(\sum(I\omega)_1=\sum(I\omega)_2\). This is typical when \(I\) changes (arms pulled in, satellite panels folded) or during a very short impact, where the pin reaction passes through O and finite forces like weight give negligible impulse.</p>
+<div class="tip"><div class="t">Energy vs momentum in impacts</div>Energy is <b>not</b> conserved in an impact (deformation, heat, sound), but momentum is. Use momentum through the impact, then energy before and after it (e.g. "how high does the pendulum swing after the bullet hits").</div>
+</div>
+
+<div class="sub" data-k="L14-s4">
+<h3>14.4 Eccentric impact</h3>
+<p>Here the line of impact doesn't pass through the mass centre(s), e.g. a ball hitting a hanging rod. Use two equations:</p>
+<ol><li>Conservation of angular momentum about the pin O (ball as a particle: \(H=m v d\); rod: \(I_O\omega\)).</li>
+<li>Restitution at the contact point, with the rod point's velocity \(=\omega\,r_{contact}\):
+\(e=\dfrac{(v_B)_2-(v_A)_2}{(v_A)_1-(v_B)_1}\).</li></ol>
+<div class="ex"><div class="t">Slide example: 4 g bullet at 400 m/s (30° to the rod's normal) embeds in a 5 kg, 1 m rod pinned at O, hitting 0.75 m from O</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(H_O\) before: \(0.004(400\cos30^\circ)(0.75)=1.039\).</p>
+<p>After: bullet \(0.004(0.75\omega)(0.75)\) + rod \(5(0.5\omega)(0.5)+\tfrac1{12}(5)(1^2)\omega=1.669\,\omega\).</p>
+<p class="ans">ω₂ = 0.623 rad/s</p></div></details></div>
+<div class="ex"><div class="t">Slide example: 1 kg ball at 9 m/s hits the centre (0.5 m) of a 5 kg, 1 m rod pinned at A, e = 0.4</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(H_A\): \(1(9)(0.5)=1(v_B)(0.5)+\tfrac13(5)(1^2)\omega\Rightarrow4.5=0.5v_B+1.667\omega\)</p>
+<p>Restitution (rod point speed \(0.5\omega\)): \(0.4=\dfrac{0.5\omega-v_B}{9-0}\Rightarrow3.6=0.5\omega-v_B\)</p>
+<p>Solving: \(\omega=3.29\) rad/s, \(v_B=-1.96\) m/s (the ball bounces back).</p>
+<p class="ans">ω = 3.29 rad/s</p></div></details></div>
+</div>
+
+<h2>Practice problems</h2>
+<div class="prob" data-k="L14-p1"><p class="q"><b>P1.</b> A wheel (I = 0.5 kg·m²) at rest is driven by M = 4t Nm for 3 s. Final ω?</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(0+\int_0^34t\,dt=0.5\,\omega_2\Rightarrow18=0.5\omega_2\)</p>
+<p class="ans">ω = 36 rad/s</p></div></details></div>
+
+<div class="prob" data-k="L14-p2"><p class="q"><b>P2.</b> A skater spins at 2 rev/s with I = 4 kg·m² and pulls their arms in so that I = 1.6 kg·m². New spin rate? Is kinetic energy conserved?</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(4(2)=1.6\,\omega_2\Rightarrow\omega_2=5\) rev/s. Kinetic energy rises by a factor of 2.5 (\(\tfrac12I\omega^2\)), and the skater's muscles do that work. So it's not conserved.</p>
+<p class="ans">5 rev/s; no, T increases</p></div></details></div>
+
+<div class="prob" data-k="L14-p3"><p class="q"><b>P3.</b> A 10 g bullet at 300 m/s (horizontal) hits and embeds in the bottom end of a 4 kg, 1 m uniform rod hanging from a pin at its top. Find ω just after the impact.</p>
+<details><summary>Show solution</summary><div class="sol">
+<p>\(H_O\): \(0.01(300)(1)=\left[\tfrac13(4)(1^2)+0.01(1^2)\right]\omega=1.343\,\omega\)</p>
+<p class="ans">ω = 2.23 rad/s</p></div></details></div>
+</section>
+
+<section class="view" id="formulas" data-nav="Formula sheet guide" data-group="Exam">
+<h1>The formula sheet: what's on it, when to use it, what's missing</h1>
+<p class="lead">You get the official 3-page sheet in the exam. It's dense and has no labels, so know where each group sits and which situation it's for. Just as important is the list of things that are <b>not</b> on the sheet, which you have to know by heart.</p>
+
+<div class="sub" data-k="F-s1">
+<h3>Page 1: statics basics and particle dynamics</h3>
+<table><tr><th>Formula group (top to bottom)</th><th>Use it for</th><th>Lecture</th></tr>
+<tr><td>\(\sum F=ma,\ F_R=\sqrt{(\sum F_x)^2+(\sum F_y)^2},\ \theta_R,\ M=Fd\)</td><td>Resultants, moments</td><td><a href="#L01">L1</a></td></tr>
+<tr><td>Distributed loads: uniform / triangular / trapezoidal \(F_R\), \(d\)</td><td>Replacing loads with point forces</td><td><a href="#L01">L1</a>, <a href="#L08">L8</a></td></tr>
+<tr><td>\(v=ds/dt,\ a=dv/dt,\ a\,ds=v\,dv\), constant-\(a\) equations, \(v,a,\theta\) from components</td><td>Rectilinear motion, projectiles</td><td><a href="#L03">L3</a></td></tr>
+<tr><td>\(a_t,\ a_n=v^2/\rho,\ \rho\) formula, \(\omega,\alpha\), \(v_r,v_\theta,a_r,a_\theta\)</td><td>Curved paths, polar coordinates</td><td><a href="#L03">L3</a></td></tr>
+<tr><td>\(F=Gm_1m_2/r^2,\ F_\mu=\mu N\), \(\sum F_{x,y,t,n,r,\theta}=ma\), \(\psi\)</td><td>Particle kinetics</td><td><a href="#L04">L4</a></td></tr>
+<tr><td>\(U=\int F\cos\theta\,ds\), spring work, \(T_1+\sum U=T_2\), \(P=Fv\), \(\epsilon\), \(T+V\)</td><td>Work and energy</td><td><a href="#L05">L5</a></td></tr>
+<tr><td>\(mv_1+\sum\int F\,dt=mv_2\), \(e\), \(H_O=d(mv)\), \(\sum M_O=\dot H_O\)</td><td>Impulse, impacts</td><td><a href="#L06">L6</a></td></tr>
+<tr><td>\(\ddot x+p^2x=0,\ x(t),\ C,\ p,\ \tau,\ f\)</td><td>Undamped free vibration</td><td><a href="#L07">L7</a></td></tr></table>
+</div>
+
+<div class="sub" data-k="F-s2">
+<h3>Page 2: vibrations, statics, rigid-body kinematics</h3>
+<table><tr><th>Formula group</th><th>Use it for</th><th>Lecture</th></tr>
+<tr><td>\(c_c=2mp\), \(\lambda_{1,2}\), overdamped / critical / underdamped \(x(t)\), \(p_d,\ \tau_d\)</td><td>Damped free vibration</td><td><a href="#L07">L7</a></td></tr>
+<tr><td>\(x_p=\dfrac{F_0/k}{1-(\omega/p)^2}\sin\omega t\); \(C',\ \phi'\)</td><td>Forced vibration (undamped / damped)</td><td><a href="#L07">L7</a></td></tr>
+<tr><td>\(\sum F_x=\sum F_y=\sum M_O=0\), \(dV/dx=-w\), \(dM/dx=V\)</td><td>Equilibrium, trusses, beams</td><td><a href="#L08">L8</a>–<a href="#L10">L10</a></td></tr>
+<tr><td>\(\omega,\alpha\), constant-\(\alpha\) equations, \(v=\omega r,\ a_t=\alpha r,\ a_n=\omega^2r\), \(v_B=v_A+v_{B/A}\), \(a_B=a_A+(a_{B/A})_t+(a_{B/A})_n\)</td><td>Rigid-body kinematics</td><td><a href="#L11">L11</a></td></tr></table>
+</div>
+
+<div class="sub" data-k="F-s3">
+<h3>Page 3: rigid-body kinetics</h3>
+<table><tr><th>Formula group</th><th>Use it for</th><th>Lecture</th></tr>
+<tr><td>Moment of inertia table, \(I=\int r^2dm\), \(M=I\alpha\)</td><td>\(I\) of standard shapes</td><td><a href="#L12">L12</a></td></tr>
+<tr><td>The four boxed equation sets (translation, curvilinear translation, fixed-axis rotation, GPM), \(a_G=\alpha r\), \(\sum M_P=\sum(\mathcal M_k)_P\)</td><td>Force and acceleration</td><td><a href="#L12">L12</a></td></tr>
+<tr><td>\(T=\tfrac12mv_G^2+\tfrac12I_G\omega^2\), \(T=\tfrac12I_O\omega^2\), \(U_F,\ U_M\)</td><td>Work and energy</td><td><a href="#L13">L13</a></td></tr>
+<tr><td>\(L=mv_G,\ H_G=I_G\omega,\ H_O=I_O\omega,\ I_O=I_G+mr_G^2,\ H_O=I_G\omega+d\,mv_G\), impulse equations</td><td>Impulse and momentum</td><td><a href="#L14">L14</a></td></tr></table>
+</div>
+
+<div class="sub" data-k="F-s4">
+<h3>NOT on the sheet: memorise these</h3>
+<div class="warn"><div class="t">Must know by heart</div>
+<ul style="margin:0">
+<li><b>Spring force</b> \(F_s=ks\) (s = stretch from the unstretched length).</li>
+<li><b>Potential energies</b> \(V_g=Wy=mgy\) and \(V_e=\tfrac12ks^2\).</li>
+<li><b>Weight</b> \(W=mg\), with \(g=9.81\ \mathrm{m/s^2}\). Units: N = kg·m/s², J = N·m, W = J/s; 1 rev = 2π rad; rpm × 2π/60 = rad/s; km/h ÷ 3.6 = m/s.</li>
+<li><b>Support reactions</b>: roller 1, pin 2, fixed 3 (with a moment). Cables pull. Two-force members act along the member.</li>
+<li><b>Sign conventions</b>: counterclockwise moment positive. Internal V (down on the left face) and M (counterclockwise on the left face = sagging) are positive. Truss forces drawn as tension, so a negative result = compression.</li>
+<li><b>Zero-force member rules</b> (2 members at an unloaded joint; 3 members with 2 collinear).</li>
+<li><b>Graphical method rules</b>: point force → jump in V; point couple → jump in M; \(M_{max}\) where \(V=0\); \(\Delta M\) = area of V.</li>
+<li><b>Static deflection</b> \(k=mg/\delta_{st}\Rightarrow p=\sqrt{g/\delta_{st}}\). <b>Rotating unbalance</b> \(F_0=m_0e\omega^2\). Resonance when \(\omega=p\).</li>
+<li><b>Rolling without slip</b>: \(v_G=\omega r\) (the sheet has only \(a_G=\alpha r\)). Contact point at rest; top point at \(2v_G\).</li>
+<li><b>Slip check</b>: assume no slip → is \(F\le\mu_sN\)? If not, use \(F=\mu_kN\).</li>
+<li><b>Pendulum</b> \(p=\sqrt{g/l}\). Bounce on a fixed floor: \(v_2=e\,v_1\), \(h_2=e^2h_1\).</li>
+<li><b>Power</b> \(P=UI\) (electric), 1 hp = 746 W.</li></ul></div>
+</div>
+
+<div class="sub" data-k="F-s5">
+<h3>Exam technique</h3>
+<div class="tip"><div class="t">How to collect points</div>
+<ul style="margin:0">
+<li>Always draw the <b>FBD</b> (and a KD in dynamics). It's usually worth points by itself, and it stops sign errors.</li>
+<li>Write the equation symbolically first, then substitute numbers, then the result with <b>units</b>. Partial credit needs visible steps.</li>
+<li>State the directions of your answers (→, ↑, clockwise, T or C).</li>
+<li>Sanity check: is the sign/direction plausible, is the magnitude reasonable, does a second moment equation balance?</li>
+<li>Section A first, and carefully: you need at least 6/10 there or the exam fails.</li></ul></div>
+</div>
+</section>
+
+<section class="view exam" id="mockA" data-nav="Mock exam A" data-group="Exam">
+<h1>Mock exam A</h1>
+<p class="lead">A practice paper in the course's announced structure: Section A (10 points, at least 6 needed) and Section B (40 points), 50 points in total. No past exam was in the materials, so the question style is my best guess. Allow 3 hours and use only the formula sheet.</p>
+<div class="examhead"><span class="timer" id="tA">00:00:00</span><button onclick="toggleTimer('tA')">Start</button><button onclick="toggleAll('#mockA',true)">Show all solutions</button><button onclick="toggleAll('#mockA',false)">Hide all</button><span class="score">Your total: <b data-total="mockA-">– / 50</b></span></div>
+<div class="note"><div class="t">How to use this</div>Work on paper with full method: FBD, equation, substitution, answer with units and direction. Then open the solutions and mark yourself.</div>
+
+<h2>Section A (5 × 2 points)</h2>
+<div class="examq"><h3>A1</h3><p>Two forces act on a bracket: 6 kN along +x and 8 kN along +y. Find the resultant's magnitude and direction.</p>
+<details><summary>Worked solution</summary><div class="sol"><p>\(F_R=\sqrt{6^2+8^2}=10\) kN, \(\theta=\tan^{-1}(8/6)=53.1^\circ\) from +x.</p><p class="ans">10 kN at 53.1°</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="2" data-m="mockA-a1"> / 2</span></p></div>
+
+<div class="examq"><h3>A2</h3><p>A trapezoidal load acts on a 3 m beam segment, going from 2 kN/m at end A to 6 kN/m at end B. Find the resultant and its distance from A.</p>
+<details><summary>Worked solution</summary><div class="sol"><p>\(F_R=\frac{3(2+6)}{2}=12\) kN, \(d=\frac{3(2+2\cdot6)}{3(2+6)}=\frac{42}{24}=1.75\) m from A (nearer the heavy end B ✓).</p><p class="ans">12 kN at 1.75 m from A</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="2" data-m="mockA-a2"> / 2</span></p></div>
+
+<div class="examq"><h3>A3</h3><p>A beam is <i>fixed</i> at A and also rests on a roller at B. How many unknown support reactions are there, and what is the degree of redundancy? Can L8 methods solve it?</p>
+<details><summary>Worked solution</summary><div class="sol"><p>Fixed: \(A_x, A_y, M_A\) (3). Roller: \(B_y\) (1). Total 4 unknowns, 3 equations, so DOR = 1. It's statically indeterminate: not solvable with equilibrium alone (EnMe II).</p><p class="ans">4 reactions, DOR = 1, not solvable</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="2" data-m="mockA-a3"> / 2</span></p></div>
+
+<div class="examq"><h3>A4</h3><p>A 4 kg mass on a spring (k = 900 N/m) has a damper with c = 60 N·s/m. Find the natural frequency p (rad/s and Hz) and say whether the system is under-, critically or overdamped.</p>
+<details><summary>Worked solution</summary><div class="sol"><p>\(p=\sqrt{900/4}=15\) rad/s, \(f=15/2\pi=2.39\) Hz. \(c_c=2mp=2(4)(15)=120\) N·s/m. \(c=60\lt120\), so it's underdamped.</p><p class="ans">15 rad/s = 2.39 Hz; underdamped</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="2" data-m="mockA-a4"> / 2</span></p></div>
+
+<div class="examq"><h3>A5</h3><p>Find the mass moment of inertia of a 3 kg, 0.8 m slender rod about one end, (a) from the table and (b) using the parallel axis theorem.</p>
+<details><summary>Worked solution</summary><div class="sol"><p>(a) \(\tfrac13(3)(0.8^2)=0.64\) kg·m². (b) \(I_G=\tfrac1{12}(3)(0.64)=0.16\); \(I_O=0.16+3(0.4^2)=0.64\) ✓.</p><p class="ans">0.64 kg·m²</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="2" data-m="mockA-a5"> / 2</span></p></div>
+
+<h2>Section B (4 × 10 points)</h2>
+<div class="examq"><h3>B1: Beam with overhang</h3><p>An 8 m beam has a pin A at x = 0 and a roller B at x = 6 m. It carries a uniform 5 kN/m over 0 ≤ x ≤ 6 m and 10 kN downward at the free end x = 8 m. (a) Find the support reactions. (b) Draw the shear and moment diagrams. (c) Give the maximum positive moment, the maximum negative moment and their locations.</p>
+<details><summary>Worked solution</summary><div class="sol">
+<p><b>(a)</b> UDL resultant: 30 kN at x = 3 m. \(\sum M_A:\ 6B_y-30(3)-10(8)=0\Rightarrow B_y=28.33\) kN. \(\ \sum F_y:\ A_y=40-28.33=11.67\) kN, \(A_x=0\).</p>
+<p><b>(b)</b> V: starts at +11.67, falls with slope −5 to \(11.67-30=-18.33\) at \(x=6^-\), jumps +28.33 to +10.0, stays at +10 to x = 8, then drops 10 to 0 ✓.</p>
+<p>M: \(V=0\) at \(x=11.67/5=2.33\) m. Area of the first triangle \(=\tfrac12(2.33)(11.67)=13.61\), so \(M(2.33)=13.61\) kNm. Then the area \(-\tfrac12(3.67)(18.33)=-33.61\) gives \(M(6)=-20\) kNm. The final rectangle \(+10(2)=20\) brings \(M(8)=0\) ✓.</p>
+<figure><div class="plot" data-plot="mAvm"></div></figure>
+<p class="ans">A_y = 11.7 kN, B_y = 28.3 kN; M_max+ = 13.6 kNm at x = 2.33 m; M_max− = −20 kNm at B</p>
+<p>Marking: FBD and resultant 2, reactions 2, V diagram 2, M diagram 2, extreme values 2.</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="10" data-m="mockA-b1"> / 10</span></p></div>
+
+<div class="examq"><h3>B2: Rope swing</h3><p>A 70 kg person holds an 8 m rope (measured to their mass centre), starting from rest with the rope at 50° from vertical. (a) Find the speed at the lowest point. (b) What force must they hold the rope with at the lowest point? (c) If they let go at the lowest point, 3 m above the water, how far horizontally do they travel before hitting the water?</p>
+<details><summary>Worked solution</summary><div class="sol">
+<p><b>(a)</b> Energy (the rope tension is ⟂ to the motion, so it does no work). Drop \(h=8(1-\cos50^\circ)=2.858\) m. \(\ v=\sqrt{2gh}=\sqrt{56.07}=7.49\) m/s.</p>
+<p><b>(b)</b> n-direction at the bottom: \(T-mg=mv^2/r\Rightarrow T=70(9.81+56.07/8)=1177\) N (1.7 times body weight).</p>
+<p><b>(c)</b> Projectile with horizontal launch: \(3=\tfrac12(9.81)t^2\Rightarrow t=0.782\) s, \(x=7.49(0.782)=5.86\) m.</p>
+<p class="ans">(a) 7.49 m/s, (b) 1.18 kN, (c) 5.86 m</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="10" data-m="mockA-b2"> / 10</span></p></div>
+
+<div class="examq"><h3>B3: Truss</h3><p>Truss nodes: A(0, 0) pin, B(4, 0), C(8, 0) roller, D(4, 3) m. Members AB, BC, AD, BD, CD. Loads: 20 kN downward at B and 10 kN horizontal (to the right) at D. Find the reactions and all member forces, stating T or C.</p>
+<figure><div class="plot" data-plot="mAtruss"></div></figure>
+<details><summary>Worked solution</summary><div class="sol">
+<p><b>Reactions</b>: \(\sum M_A:\ 8C_y-20(4)-10(3)=0\Rightarrow C_y=13.75\) kN. \(A_y=20-13.75=6.25\) kN. \(A_x=-10\) kN (10 kN ←).</p>
+<p>Geometry: AD and CD are 5 m long (3-4-5), so \(\sin=0.6,\ \cos=0.8\).</p>
+<p><b>Joint C</b> (\(C_y\) up, AB/BC to the left, CD up-left): y: \(13.75+0.6F_{CD}=0\Rightarrow F_{CD}=-22.92\) kN. x: \(-F_{BC}-0.8F_{CD}=0\Rightarrow F_{BC}=18.33\) kN.</p>
+<p><b>Joint B</b>: x: \(F_{BC}-F_{AB}=0\Rightarrow F_{AB}=18.33\) kN. y: \(F_{BD}-20=0\Rightarrow F_{BD}=20\) kN.</p>
+<p><b>Joint A</b> (check): y: \(6.25+0.6F_{AD}=0\Rightarrow F_{AD}=-10.42\) kN. x: \(-10+F_{AB}+0.8F_{AD}=-10+18.33-8.33=0\) ✓.</p>
+<p class="ans">AB = BC = 18.3 kN (T), BD = 20 kN (T), AD = 10.4 kN (C), CD = 22.9 kN (C)</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="10" data-m="mockA-b3"> / 10</span></p></div>
+
+<div class="examq"><h3>B4: Falling rod</h3><p>A uniform 8 kg slender rod, 1.5 m long, is pinned at end O and released from rest in the horizontal position. (a) Find α and the pin reaction just after release. (b) Find ω and the pin reaction when the rod hangs vertically.</p>
+<details><summary>Worked solution</summary><div class="sol">
+<p><b>(a)</b> Fixed-axis rotation, \(\sum M_O=I_O\alpha\): \(mg\frac L2=\frac13mL^2\alpha\Rightarrow\alpha=\frac{3g}{2L}=9.81\) rad/s².</p>
+<p>\(\omega=0\), so \(a_n=0\) and \(O_x=0\). t-direction (down): \(mg-O_y=m\alpha\frac L2=8(7.36)\Rightarrow O_y=19.6\) N (\(=mg/4\)).</p>
+<p><b>(b)</b> Energy: \(mg\frac L2=\frac12\cdot\frac13mL^2\omega^2\Rightarrow\omega=\sqrt{3g/L}=4.43\) rad/s.</p>
+<p>Vertical: no moment about O, so \(\alpha=0\) and \(O_x=0\). n-direction (up toward O): \(O_y-mg=m\omega^2\frac L2=8(19.62)(0.75)\Rightarrow O_y=196.2\) N (\(=2.5mg\)).</p>
+<p class="ans">(a) α = 9.81 rad/s², O = 19.6 N ↑; (b) ω = 4.43 rad/s, O = 196 N ↑</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="10" data-m="mockA-b4"> / 10</span></p></div>
+</section>
+<script>
+PLOTS.mAvm=()=>'<div class="row">'+P.svg({w:300,h:200,x:[-.3,8.5],y:[-22,15],step:10,labels:['x','V'],ticks:{x:[2.33,6,8],y:[-18.3,11.7]},items:[
+ {seg:[[0,0],[0,11.667]],color:'#2457c5'},{seg:[[0,11.667],[6,-18.333]],color:'#2457c5'},{seg:[[6,-18.333],[6,10]],color:'#2457c5'},{seg:[[6,10],[8,10]],color:'#2457c5'},{seg:[[8,10],[8,0]],color:'#2457c5'}]})+
+ P.svg({w:300,h:200,x:[-.3,8.5],y:[-24,18],step:10,labels:['x','M'],ticks:{x:[2.33,6,8],y:[-20,13.6]},items:[
+ {fn:x=>[x,11.667*x-2.5*x*x],t:[0,6],color:'#1d7a3e'},{seg:[[6,-20],[8,0]],color:'#1d7a3e'},{pt:[2.333,13.61],color:'#1d7a3e'},{pt:[6,-20],color:'#c0392b'}]})+'</div>';
+PLOTS.mAtruss=()=>{const N={A:[0,0],B:[4,0],C:[8,0],D:[4,3]};const it=['AB','BC','AD','BD','CD'].map(m=>({seg:[N[m[0]],N[m[1]]],width:2.4}));
+ for(const k in N){it.push({pt:N[k]},{text:k,at:N[k],dx:k=='D'?8:-4,dy:k=='D'?-6:18})}
+ it.push({seg:[[4,-.3],[4,-1.6]],arrow:1,color:'#c0392b'},{text:'20 kN',at:[4,-1.6],dx:6,color:'#c0392b',size:11},{seg:[[4.1,3],[5.6,3]],arrow:1,color:'#c0392b'},{text:'10 kN',at:[5.6,3],dx:4,color:'#c0392b',size:11});
+ return P.svg({w:420,h:220,x:[-.8,8.8],y:[-1.9,3.8],grid:false,axes:false,items:it})};
+</script>
+
+<section class="view exam" id="mockB" data-nav="Mock exam B" data-group="Exam">
+<h1>Mock exam B</h1>
+<p class="lead">This second paper uses the same structure as Mock A but covers the topics A left out: polar kinetics, forced vibration, cantilever internal loads and eccentric impact. Allow 3 hours and use only the formula sheet.</p>
+<div class="examhead"><span class="timer" id="tB">00:00:00</span><button onclick="toggleTimer('tB')">Start</button><button onclick="toggleAll('#mockB',true)">Show all solutions</button><button onclick="toggleAll('#mockB',false)">Hide all</button><span class="score">Your total: <b data-total="mockB-">– / 50</b></span></div>
+
+<h2>Section A (5 × 2 points)</h2>
+<div class="examq"><h3>A1</h3><p>A 40 kg crate hangs from two cables, each at 45° from the horizontal, arranged symmetrically. Find the tension in each cable.</p>
+<details><summary>Worked solution</summary><div class="sol"><p>y: \(2T\sin45^\circ=40(9.81)\Rightarrow T=392.4/1.414=277\) N.</p><p class="ans">277 N each</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="2" data-m="mockB-a1"> / 2</span></p></div>
+
+<div class="examq"><h3>A2</h3><p>A car accelerates uniformly from rest to 100 km/h in 8 s. Find its acceleration and the distance covered.</p>
+<details><summary>Worked solution</summary><div class="sol"><p>\(v=27.78\) m/s, \(a=27.78/8=3.47\ \mathrm{m/s^2}\), \(s=\tfrac12(3.47)(8^2)=111\) m.</p><p class="ans">3.47 m/s², 111 m</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="2" data-m="mockB-a2"> / 2</span></p></div>
+
+<div class="examq"><h3>A3</h3><p>Ball A (2 kg, 6 m/s) hits stationary ball B (3 kg) head-on, perfectly elastically (e = 1). Find both velocities after the impact.</p>
+<details><summary>Worked solution</summary><div class="sol"><p>Momentum: \(12=2v_A+3v_B\). Restitution: \(v_B-v_A=6\). So \(12=2v_A+3v_A+18\Rightarrow v_A=-1.2\) m/s, \(v_B=4.8\) m/s.</p><p class="ans">A: 1.2 m/s back, B: 4.8 m/s forward</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="2" data-m="mockB-a3"> / 2</span></p></div>
+
+<div class="examq"><h3>A4</h3><p>A 10 kg uniform disk (r = 0.3 m) rolls without slipping at ω = 20 rad/s. Find the speed of its centre and its total kinetic energy.</p>
+<details><summary>Worked solution</summary><div class="sol"><p>\(v_G=\omega r=6\) m/s. \(T=\tfrac12(10)(36)+\tfrac12\left(\tfrac12\cdot10\cdot0.09\right)(400)=180+90=270\) J.</p><p class="ans">6 m/s, 270 J</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="2" data-m="mockB-a4"> / 2</span></p></div>
+
+<div class="examq"><h3>A5</h3><p>The shear force in a beam is \(V(x)=12-4x\) kN for \(0\le x\le6\) m, with \(M(0)=0\). What distributed load acts, where is the maximum moment, and what is its value?</p>
+<details><summary>Worked solution</summary><div class="sol"><p>\(w=-dV/dx=4\) kN/m (downward, uniform). \(M_{max}\) where \(V=0\): \(x=3\) m. \(M(3)=\int_0^3V\,dx=36-18=18\) kNm.</p><p class="ans">4 kN/m; M_max = 18 kNm at x = 3 m</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="2" data-m="mockB-a5"> / 2</span></p></div>
+
+<h2>Section B (4 × 10 points)</h2>
+<div class="examq"><h3>B1: Collar on a rotating rod</h3><p>A smooth rod rotates in the horizontal plane at a constant \(\dot\theta=3\) rad/s. A 0.5 kg collar on it is moved by a cord so that \(r=(0.5+0.2t^2)\) m. At t = 1 s, find (a) the collar's speed, (b) the cord force and (c) the force the rod exerts on the collar.</p>
+<details><summary>Worked solution</summary><div class="sol">
+<p>\(r=0.7,\ \dot r=0.4t=0.4,\ \ddot r=0.4;\ \dot\theta=3,\ \ddot\theta=0\).</p>
+<p><b>(a)</b> \(v=\sqrt{\dot r^2+(r\dot\theta)^2}=\sqrt{0.16+4.41}=2.14\) m/s.</p>
+<p><b>(b)</b> \(a_r=0.4-0.7(9)=-5.9\ \mathrm{m/s^2}\). The cord pulls inward: \(-F=0.5(-5.9)\Rightarrow F=2.95\) N.</p>
+<p><b>(c)</b> \(a_\theta=0+2(0.4)(3)=2.4\ \mathrm{m/s^2}\). The rod pushes sideways: \(N=0.5(2.4)=1.2\) N. Vertical: the rod also carries the weight, 4.91 N.</p>
+<p class="ans">(a) 2.14 m/s, (b) 2.95 N, (c) 1.2 N in the θ-direction (+ 4.91 N vertical)</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="10" data-m="mockB-b1"> / 10</span></p></div>
+
+<div class="examq"><h3>B2: Motor on a beam</h3><p>A 50 kg motor deflects its supporting beam by 10 mm statically. Its rotor has an unbalance equivalent to 0.2 kg at 50 mm from the axis. (a) Find the natural frequency and the motor speed (rpm) that causes resonance. (b) Find the steady-state amplitude at 600 rpm, ignoring damping. (c) Repeat (b) with \(c/c_c=0.15\).</p>
+<details><summary>Worked solution</summary><div class="sol">
+<p><b>(a)</b> \(k=mg/\delta_{st}=50(9.81)/0.01=49\,050\) N/m. \(p=\sqrt{k/m}=31.3\) rad/s. Resonance at \(\omega=p\): \(31.3\cdot60/2\pi=299\) rpm.</p>
+<p><b>(b)</b> \(\omega=600(2\pi/60)=62.8\) rad/s. \(F_0=m_0e\omega^2=0.2(0.05)(62.8^2)=39.5\) N. \(F_0/k=0.805\) mm. \(\omega/p=2.006\).</p>
+\[x_p=\frac{0.805}{|1-2.006^2|}=\frac{0.805}{3.024}=0.266\ \mathrm{mm}\]
+<p><b>(c)</b> \(C'=\dfrac{0.805}{\sqrt{3.024^2+(2\cdot0.15\cdot2.006)^2}}=\dfrac{0.805}{3.083}=0.261\) mm. Well above resonance, damping barely matters.</p>
+<p class="ans">(a) p = 31.3 rad/s, 299 rpm; (b) 0.266 mm; (c) 0.261 mm</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="10" data-m="mockB-b2"> / 10</span></p></div>
+
+<div class="examq"><h3>B3: Cantilever</h3><p>A 4 m cantilever is fixed at A (x = 0). It carries a uniform 3 kN/m over its whole length and a 6 kN downward point load at x = 2 m. (a) Find the reactions at A. (b) Find V and M at x = 1 m. (c) Sketch the V and M diagrams and give the extreme values.</p>
+<details><summary>Worked solution</summary><div class="sol">
+<p><b>(a)</b> \(A_y=12+6=18\) kN. \(M_A=12(2)+6(2)=36\) kNm (counterclockwise on the beam). \(A_x=0\).</p>
+<p><b>(b)</b> Right part (x = 1 → 4): 9 kN at 1.5 m from the cut, and 6 kN at 1 m. \(V=9+6=15\) kN. \(M=-(9\cdot1.5+6\cdot1)=-19.5\) kNm.</p>
+<p><b>(c)</b> V: 18 at A, slope −3 down to 12 at \(x=2^-\), jumps to 6, slope −3 to 0 at x = 4. M: −36 at A, rising (V &gt; 0) as a parabola to −6 at x = 2 and to 0 at the tip. Check: \(M(2)=-(3\cdot2\cdot1)=-6\) ✓.</p>
+<p class="ans">A_y = 18 kN, M_A = 36 kNm; V(1) = 15 kN, M(1) = −19.5 kNm; V_max = 18 kN, M_max = −36 kNm at the wall</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="10" data-m="mockB-b3"> / 10</span></p></div>
+
+<div class="examq"><h3>B4: Ball hits a hanging rod</h3><p>A 3 kg uniform rod, 1.2 m long, hangs at rest from a pin at its top end A. A 0.5 kg ball moving horizontally at 8 m/s strikes the rod's bottom end (e = 0.6). (a) Find the rod's angular velocity and the ball's velocity just after the impact. (b) How far (in degrees) does the rod swing up? (c) How much kinetic energy is lost in the impact?</p>
+<details><summary>Worked solution</summary><div class="sol">
+<p><b>(a)</b> \(I_A=\tfrac13(3)(1.2^2)=1.44\) kg·m².</p>
+<p>\(H_A\) conserved: \(0.5(8)(1.2)=0.5v_B(1.2)+1.44\omega\Rightarrow4.8=0.6v_B+1.44\omega\).</p>
+<p>Restitution at the rod tip (speed \(1.2\omega\)): \(0.6=\dfrac{1.2\omega-v_B}{8-0}\Rightarrow v_B=1.2\omega-4.8\).</p>
+<p>Substitute: \(4.8=0.72\omega-2.88+1.44\omega\Rightarrow\omega=3.56\) rad/s, \(v_B=-0.533\) m/s (the ball bounces back).</p>
+<p><b>(b)</b> Energy for the rod: \(\tfrac12(1.44)(3.556^2)=9.10\) J \(=mg\frac L2(1-\cos\theta)=17.66(1-\cos\theta)\Rightarrow\theta=61.0^\circ\).</p>
+<p><b>(c)</b> Before: \(\tfrac12(0.5)(64)=16\) J. After: \(9.10+\tfrac12(0.5)(0.533^2)=9.17\) J. Lost: 6.8 J.</p>
+<p class="ans">(a) ω = 3.56 rad/s, ball 0.53 m/s back; (b) 61.0°; (c) 6.8 J lost</p></div></details>
+<p><span class="score">Your mark: <input type="number" min="0" max="10" data-m="mockB-b4"> / 10</span></p></div>
+</section>
+
+</div></main>
+</div>
+<script>
+/* ---------- storage ---------- */
+const KEY='bk80a4000-engineering-mechanics-i-trainer-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+
+/* ---------- tiny SVG plotter ---------- */
+const P={
+  svg(o){
+    const W=o.w||420,H=o.h||300,[x0,x1]=o.x,[y0,y1]=o.y,pad=o.pad??18;
+    const sx=x=>pad+(x-x0)/(x1-x0)*(W-2*pad), sy=y=>H-pad-(y-y0)/(y1-y0)*(H-2*pad);
+    const css=getComputedStyle(document.documentElement);
+    const AX=css.getPropertyValue('--plot-axis').trim(), GR=css.getPropertyValue('--plot-grid').trim(), FG=css.getPropertyValue('--fg').trim();
+    let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif" font-size="13">`;
+    s+=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>`;
+    if(o.grid!==false){
+      const st=o.step||1;
+      for(let x=Math.ceil(x0/st)*st;x<=x1+1e-9;x+=st)s+=`<line x1="${sx(x)}" y1="${sy(y0)}" x2="${sx(x)}" y2="${sy(y1)}" stroke="${GR}"/>`;
+      for(let y=Math.ceil(y0/st)*st;y<=y1+1e-9;y+=st)s+=`<line x1="${sx(x0)}" y1="${sy(y)}" x2="${sx(x1)}" y2="${sy(y)}" stroke="${GR}"/>`;
+    }
+    if(o.axes!==false){
+      if(y0<=0&&y1>=0)s+=`<line x1="${sx(x0)}" y1="${sy(0)}" x2="${sx(x1)}" y2="${sy(0)}" stroke="${AX}" marker-end="url(#ah)"/>`;
+      if(x0<=0&&x1>=0)s+=`<line x1="${sx(0)}" y1="${sy(y0)}" x2="${sx(0)}" y2="${sy(y1)}" stroke="${AX}" marker-end="url(#ah)"/>`;
+      const [lx,ly]=o.labels||['x','y'];
+      if(y0<=0&&y1>=0)s+=`<text x="${sx(x1)-4}" y="${sy(0)-7}" text-anchor="end" fill="${AX}" font-style="italic">${lx}</text>`;
+      if(x0<=0&&x1>=0)s+=`<text x="${sx(0)+7}" y="${sy(y1)+12}" fill="${AX}" font-style="italic">${ly}</text>`;
+      if(o.ticks){for(const t of o.ticks.x||[])s+=`<text x="${sx(t)}" y="${sy(0)+15}" text-anchor="middle" fill="${AX}" font-size="11">${t}</text>`;
+                  for(const t of o.ticks.y||[])s+=`<text x="${sx(0)-5}" y="${sy(t)+4}" text-anchor="end" fill="${AX}" font-size="11">${t}</text>`;}
+    }
+    const col=c=>c||'#2457c5';
+    for(const it of o.items||[]){
+      if(it.fn){const [a,b]=it.t,n=it.n||300;let d='';let pen=false;
+        for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;const p=it.fn(t);
+          if(!p||!isFinite(p[0])||!isFinite(p[1])||Math.abs(p[1])>1e4){pen=false;continue}
+          d+=(pen?'L':'M')+sx(p[0]).toFixed(2)+','+sy(p[1]).toFixed(2);pen=true;}
+        s+=`<path d="${d}" fill="${it.fill||'none'}" fill-opacity="${it.fo||.15}" stroke="${col(it.color)}" stroke-width="${it.width||2.2}" ${it.dash?'stroke-dasharray="5 4"':''} ${it.arrow?'marker-end="url(#ah)"':''}/>`;}
+      if(it.poly){s+=`<polygon points="${it.poly.map(p=>sx(p[0])+','+sy(p[1])).join(' ')}" fill="${it.fill||'none'}" fill-opacity="${it.fo||.18}" stroke="${col(it.color)}" stroke-width="${it.width||1.8}" ${it.dash?'stroke-dasharray="5 4"':''}/>`;}
+      if(it.seg){const [[a,b],[c,d]]=it.seg;s+=`<line x1="${sx(a)}" y1="${sy(b)}" x2="${sx(c)}" y2="${sy(d)}" stroke="${col(it.color)}" stroke-width="${it.width||1.8}" ${it.dash?'stroke-dasharray="5 4"':''} ${it.arrow?'marker-end="url(#ah)"':''}/>`;}
+      if(it.pt){s+=`<circle cx="${sx(it.pt[0])}" cy="${sy(it.pt[1])}" r="${it.r||3.6}" fill="${it.hollow?'none':col(it.color)}" stroke="${col(it.color)}" stroke-width="1.6"/>`;}
+      if(it.text){s+=`<text x="${sx(it.at[0])+(it.dx||6)}" y="${sy(it.at[1])+(it.dy||-6)}" fill="${it.color||FG}" text-anchor="${it.anchor||'start'}" ${it.ital?'font-style="italic"':''} font-size="${it.size||13}">${it.text}</text>`;}
+      if(it.raw){s+=it.raw(sx,sy);}
+    }
+    return s+'</svg>';
+  },
+  /* oblique projection for simple 3-D sketches */
+  p3:([x,y,z])=>[y-0.62*x, z-0.42*x],
+  range:(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n)
+};
+
+/* ---------- build nav + decorate ---------- */
+const views=[...document.querySelectorAll('section.view')];
+function pctOf(sec){
+  const ks=[...sec.querySelectorAll('[data-k]')].map(e=>e.dataset.k);
+  if(!ks.length)return null;
+  const d=ks.filter(k=>S[k]===1||S[k]==='got').length;
+  return [d,ks.length];
+}
+function buildNav(){
+  const nav=document.getElementById('side');
+  let h=`<div class="brand">BK80A4000 Engineering Mechanics I<small>Exam-cram trainer · all 14 topics</small></div>`;
+  let g='';
+  for(const v of views){
+    if(v.dataset.group&&v.dataset.group!==g){g=v.dataset.group;h+=`<div class="group">${g}</div>`}
+    const pc=pctOf(v);let ptxt='';
+    if(pc){const p=Math.round(100*pc[0]/pc[1]);ptxt=`<span class="pct ${p===100?'full':''}">${p}%</span>`}
+    h+=`<a class="nl" href="#${v.id}" data-v="${v.id}"><span>${v.dataset.nav}</span>${ptxt}</a>`;
+    const subs=[...v.querySelectorAll('.sub[data-k]')];
+    if(subs.length)h+=`<div class="subs" data-for="${v.id}" style="display:none">`+subs.map(s=>`<a href="#${v.id}/${s.id}" class="${S[s.dataset.k]===1?'done':''}">${s.querySelector('h3').dataset.title}</a>`).join('')+`</div>`;
+  }
+  h+=`<div class="tools"><button onclick="randomProblem()">🎲 Random practice problem</button><button onclick="randomReview()">↻ Random 'review' problem</button><button onclick="if(confirm('Reset all progress?')){S={};save();location.reload()}">Reset progress</button></div>`;
+  nav.innerHTML=h;
+  if(window.renderMathInElement)renderMathInElement(nav,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+}
+function decorate(){
+  let i=0;
+  document.querySelectorAll('.sub[data-k]').forEach(s=>{
+    s.id=s.id||('s-'+s.dataset.k);
+    const h=s.querySelector('h3');h.dataset.title=h.innerHTML.trim();
+    const l=document.createElement('label');l.className='donebox';
+    l.innerHTML=`<input type="checkbox" ${S[s.dataset.k]===1?'checked':''}> understood`;
+    l.querySelector('input').onchange=e=>{S[s.dataset.k]=e.target.checked?1:0;save();buildNav();markActive()};
+    h.appendChild(l);
+  });
+  document.querySelectorAll('.prob[data-k]').forEach(p=>{
+    const k=p.dataset.k;const bar=document.createElement('div');bar.className='pbar';
+    bar.innerHTML=`<button data-s="got">✓ Got it</button><button data-s="rev">↻ Needs review</button>`;
+    const paint=()=>{p.classList.toggle('got',S[k]==='got');p.classList.toggle('rev',S[k]==='rev');
+      bar.querySelector('[data-s=got]').className=S[k]==='got'?'on-got':'';bar.querySelector('[data-s=rev]').className=S[k]==='rev'?'on-rev':''};
+    bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=S[k]===b.dataset.s?0:b.dataset.s;save();paint();buildNav();markActive()};
+    p.appendChild(bar);paint();
+  });
+  document.querySelectorAll('.score input[data-m]').forEach(inp=>{
+    inp.value=S[inp.dataset.m]??'';inp.oninput=()=>{S[inp.dataset.m]=inp.value;save();examTotals()};
+  });
+  // pager
+  views.forEach((v,ix)=>{
+    const pg=document.createElement('div');pg.className='pager';
+    const pv=views[ix-1],nx=views[ix+1];
+    pg.innerHTML=(pv?`<a class="btn" href="#${pv.id}">← ${pv.dataset.nav}</a>`:'<span></span>')+(nx?`<a class="btn" href="#${nx.id}">${nx.dataset.nav} →</a>`:'');
+    v.appendChild(pg);
+  });
+}
+function examTotals(){
+  document.querySelectorAll('[data-total]').forEach(el=>{
+    const pre=el.dataset.total;let t=0,n=0;
+    for(const k in S)if(k.startsWith(pre)&&S[k]!==''&&!isNaN(+S[k])){t+=+S[k];n++}
+    el.textContent=n?`${t} / 50`:'– / 50';
+  });
+}
+/* ---------- routing ---------- */
+const rendered=new Set();
+function renderView(v){
+  if(rendered.has(v.id))return;rendered.add(v.id);
+  v.querySelectorAll('.plot[data-plot]').forEach(el=>{const f=PLOTS[el.dataset.plot];if(f)el.innerHTML=f();else el.textContent='[missing plot '+el.dataset.plot+']'});
+  if(window.renderMathInElement)renderMathInElement(v,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+}
+function markActive(){
+  const id=(location.hash.slice(1).split('/')[0])||views[0].id;
+  document.querySelectorAll('nav#side a.nl').forEach(a=>a.classList.toggle('active',a.dataset.v===id));
+  document.querySelectorAll('nav#side .subs').forEach(d=>d.style.display=d.dataset.for===id?'block':'none');
+}
+function route(){
+  const [id,sub]=location.hash.slice(1).split('/');
+  const v=document.getElementById(id)||views[0];
+  views.forEach(x=>x.classList.toggle('on',x===v));
+  renderView(v);markActive();homeStats();
+  if(location.search.includes('open'))v.querySelectorAll('details').forEach(d=>d.open=true);
+  document.getElementById('side').classList.remove('open');
+  if(sub){const t=document.getElementById(sub);if(t){const d=t.closest('details');if(d)d.open=true;t.scrollIntoView()}}else window.scrollTo(0,0);
+}
+function homeStats(){
+  document.querySelectorAll('[data-card]').forEach(c=>{
+    const v=document.getElementById(c.dataset.card);const pc=v&&pctOf(v);
+    if(pc){c.querySelector('.bar>i').style.width=(100*pc[0]/pc[1])+'%';c.querySelector('.cnt').textContent=`${pc[0]}/${pc[1]} done`}
+  });
+}
+function randomProblem(filter){
+  let ps=[...document.querySelectorAll('section.view:not(.exam) .prob[data-k]')];
+  if(filter)ps=ps.filter(filter);
+  if(!ps.length){alert('Nothing to show here yet.');return}
+  const p=ps[Math.floor(Math.random()*ps.length)];const v=p.closest('section');
+  if(!p.id)p.id='p-'+p.dataset.k;
+  location.hash=v.id+'/'+p.id;
+  setTimeout(()=>{p.querySelectorAll('details').forEach(d=>d.open=false);p.scrollIntoView({block:'center'});p.animate([{outline:'3px solid var(--accent)'},{outline:'3px solid transparent'}],{duration:1600})},30);
+}
+function randomReview(){randomProblem(p=>S[p.dataset.k]==='rev')}
+/* ---------- exam timer ---------- */
+const timers={};
+function toggleTimer(id){
+  const el=document.getElementById(id);const t=timers[id]||(timers[id]={run:false,acc:0,start:0,h:null});
+  if(t.run){t.acc+=Date.now()-t.start;t.run=false;clearInterval(t.h)}
+  else{t.start=Date.now();t.run=true;t.h=setInterval(()=>{const ms=t.acc+Date.now()-t.start;const s=Math.floor(ms/1000);
+    el.textContent=String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500)}
+  el.nextElementSibling.textContent=t.run?'Pause':'Start';
+}
+function toggleAll(sel,open){document.querySelectorAll(sel+' details').forEach(d=>d.open=open)}
+window.addEventListener('hashchange',route);
+window.addEventListener('DOMContentLoaded',()=>{decorate();buildNav();examTotals();
+  const go=()=>{route()};
+  if(window.renderMathInElement)go();else{const w=setInterval(()=>{if(window.renderMathInElement){clearInterval(w);rendered.clear();buildNav();go()}},60);setTimeout(go,10)}
+});
+</script>
+</body>
+</html>
