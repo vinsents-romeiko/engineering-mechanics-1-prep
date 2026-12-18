@@ -71,6 +71,7 @@ label.donebox:has(input:checked){color:var(--ok);border-color:var(--ok);backgrou
 .prob{background:var(--bg)}
 .prob .q{margin:0}
 .prob .q b:first-child{color:var(--accent)}
+.chapdone{margin:28px 0 6px;padding:14px 16px;border:1px dashed var(--line);border-radius:10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.chapdone button{font-weight:600}.chapdone small{color:var(--muted)}
 .prob.got{border-color:var(--ok)}
 .prob.rev{border-color:var(--warn)}
 .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
@@ -2089,7 +2090,8 @@ const P={
 /* ---------- build nav + decorate ---------- */
 const views=[...document.querySelectorAll('section.view')];
 function pctOf(sec){
-  const ks=[...sec.querySelectorAll('[data-k]')].map(e=>e.dataset.k);
+  let ks=[...sec.querySelectorAll('.sub[data-k]')].map(e=>e.dataset.k);
+  if(!ks.length)ks=[...sec.querySelectorAll('[data-k]')].map(e=>e.dataset.k);
   if(!ks.length)return null;
   const d=ks.filter(k=>S[k]===1||S[k]==='got').length;
   return [d,ks.length];
@@ -2130,6 +2132,18 @@ function decorate(){
   });
   document.querySelectorAll('.score input[data-m]').forEach(inp=>{
     inp.value=S[inp.dataset.m]??'';inp.oninput=()=>{S[inp.dataset.m]=inp.value;save();examTotals()};
+  });
+  // chapter-complete button (theory only, practice problems untouched)
+  views.forEach(v=>{
+    const subs=[...v.querySelectorAll('.sub[data-k]')];if(!subs.length)return;
+    const wrap=document.createElement('div');wrap.className='chapdone';
+    const b=document.createElement('button');
+    const allDone=()=>subs.every(s=>S[s.dataset.k]===1);
+    const paint=()=>{const d=allDone();b.className=d?'on-got':'';b.textContent=d?'✓ Chapter complete (click to undo)':'✓ Mark chapter complete'};
+    b.onclick=()=>{const d=allDone();subs.forEach(s=>{S[s.dataset.k]=d?0:1;const i=s.querySelector('.donebox input');if(i)i.checked=!d});save();paint();buildNav();markActive()};
+    subs.forEach(s=>{const i=s.querySelector('.donebox input');if(i)i.addEventListener('change',paint)});
+    wrap.innerHTML='<small>Ticks every “understood” box in this chapter. Practice problems are not affected.</small>';
+    wrap.prepend(b);v.appendChild(wrap);paint();
   });
   // pager
   views.forEach((v,ix)=>{
